@@ -1,0 +1,500 @@
+{
+  "modes": [
+    {
+      "id": "digital-classroom",
+      "label": "数字人课堂",
+      "description": "跟着教师画面和课件，观察开讲、公式口播、课堂插问与模式切换。"
+    },
+    {
+      "id": "classroom",
+      "label": "AI 模拟课堂",
+      "description": "跟着一页课件学习，观察讲授、插问和课件联动。"
+    },
+    {
+      "id": "algorithm",
+      "label": "算法导师与练习",
+      "description": "看懂每一步算法，再通过真实提交检验程序。"
+    },
+    {
+      "id": "notes",
+      "label": "学习笔记",
+      "description": "把课堂里的要点保存到自己的笔记本。"
+    },
+    {
+      "id": "knowledge",
+      "label": "知识学习",
+      "description": "用课程问答的实际回执核对答案出处。"
+    },
+    {
+      "id": "presentation",
+      "label": "PPT 制作",
+      "description": "查看实际生成的课件，以及教师如何预览、修改和下载。"
+    },
+    {
+      "id": "affairs",
+      "label": "公共事务",
+      "description": "从一个具体身份出发，回查对应的培养方案。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CL-01",
+      "mode": "classroom",
+      "title": "讲到 CSMA 时插问：还会冲突吗？",
+      "context": "计算机网络 · 课堂插问",
+      "description": "左边保留正在讲授的课件，学生在右边就当前页提问。",
+      "requirements": "录屏中的《计算机网络》课件，含 CSMA 对比页。",
+      "prompt": "有了载波侦听以后还会发生冲突吗？",
+      "followUp": "继续讲这一页的三种侦听方式。",
+      "steps": [
+        "看课件下方标黄的问题。",
+        "在右侧发送，观察问答和随后恢复的讲授。"
+      ],
+      "checkpoint": "答复后点击「继续课程讲解」，课堂回到同一张 CSMA 课件并恢复朗读。",
+      "source": "https://github.com/Zhuuuuu55/EduNexus/blob/865888bfa91f4a7828d0072653d624c024f78691/assets/learning-showcase/recordings/interrupt.mp4",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-27",
+      "revision": "lyc/f0fd885",
+      "screenshots": [
+        {
+          "src": "media/CL-01/interrupt.jpg",
+          "caption": "讲到 CSMA 时插问：还会冲突吗？"
+        }
+      ],
+      "video": {
+        "src": "media/CL-01/interrupt.mp4",
+        "poster": "media/CL-01/interrupt.jpg",
+        "caption": "左边保留正在讲授的课件，学生在右边就当前页提问。"
+      },
+      "reproduce": [
+        "打开计算机网络课件的 CSMA 对比页并开讲。",
+        "在课堂右栏发送示例问题。",
+        "退出问答后回到讲授，核对仍在这一页。"
+      ]
+    },
+    {
+      "id": "DC-03",
+      "mode": "digital-classroom",
+      "title": "听数字人读课件里的公式",
+      "context": "数字人课堂 · 公式口播",
+      "description": "对照课件公式和老师的声音，检查符号有没有被读清楚。",
+      "requirements": "带公式的课件页和可用的数字人语音。",
+      "steps": [
+        "先找到课件上有符号的公式。",
+        "打开声音，核对一句口播与相应公式。"
+      ],
+      "reproduce": [
+        "打开一页含分式、上下标或矩阵的课件。",
+        "开启数字人，播放该页讲解。",
+        "把听到的符号和课件逐项对照。"
+      ],
+      "checkpoint": "能根据读法定位课件上的对应表达。",
+      "source": "https://github.com/Zhuuuuu55/EduNexus/blob/a91ded8/digital-human/assets/media/clips/c3-formula.mp4",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-27",
+      "revision": "digital/a91ded8",
+      "video": {
+        "src": "media/DC-03/c3-formula.mp4",
+        "poster": "media/DC-03/c3-formula.png"
+      },
+      "screenshots": [
+        {
+          "src": "media/DC-03/c3-formula.png",
+          "caption": "听数字人读课件里的公式"
+        }
+      ]
+    },
+    {
+      "id": "OJ-01",
+      "mode": "classroom",
+      "title": "二分查找：下一步保留哪一半？",
+      "context": "数据结构 · 课件内交互",
+      "description": "查找目标是 10，当前中点是 18。点击「下一步」前，可以先预测区间会怎样变化。",
+      "requirements": "录屏使用的《数据结构》课件及二分查找交互演示。",
+      "steps": [
+        "看数组里标黄的 18，它是当前中点。",
+        "对照右侧 C 代码，推进一步观察候选区间。"
+      ],
+      "checkpoint": "10 小于 18，因此只保留左半区间。",
+      "source": "https://github.com/Zhuuuuu55/EduNexus/blob/865888bfa91f4a7828d0072653d624c024f78691/assets/learning-showcase/recordings/binary.mp4",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-27",
+      "revision": "lyc/f0fd885",
+      "screenshots": [
+        {
+          "src": "media/OJ-01/binary.jpg",
+          "caption": "二分查找：下一步保留哪一半？"
+        }
+      ],
+      "video": {
+        "src": "media/OJ-01/binary.mp4",
+        "poster": "media/OJ-01/binary.jpg",
+        "caption": "查找目标是 10，当前中点是 18。点击「下一步」前，可以先预测区间会怎样变化。"
+      },
+      "reproduce": [
+        "打开数据结构课件里的二分查找演示。",
+        "把目标设为 10，让同伴先判断下一步。",
+        "点击下一步，核对左侧的候选区间。"
+      ]
+    },
+    {
+      "id": "KN-01",
+      "mode": "knowledge",
+      "title": "Java 读整数和读整行，哪些解释有出处？",
+      "context": "Java 程序设计 · 课程问答",
+      "description": "用一次真实提问说明，回答如何区分课件里的内容与通用知识。",
+      "requirements": "Java 程序设计课程中介绍 Scanner 读整数的课件。",
+      "prompt": "根据 Java 课程课件，解释 Scanner 的 nextInt() 和 nextLine() 有什么区别，并注明依据。",
+      "followUp": "请把课件里有依据的用法单独列出。",
+      "steps": [
+        "选择 Java 课程资料并发送问题。",
+        "打开引用，检查课件能否支持相应解释。"
+      ],
+      "checkpoint": "回执里有 2 条引用，读整行被标为通用知识补充。",
+      "screenshots": [
+        {
+          "src": "media/KN-01/example.webp",
+          "title": "新版工作台 · Java 读入问答",
+          "caption": "课程对话的本地截图。核对两种读入方法的解释和讲义出处。"
+        }
+      ],
+      "receipt": {
+        "value": "2 条引用",
+        "label": "按 Java 课程课件回答",
+        "rows": [
+          [
+            "讲义覆盖",
+            "Scanner 读取整数"
+          ],
+          [
+            "额外说明",
+            "读取整行单独标为通用知识补充"
+          ]
+        ]
+      },
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "local-dev-20261125",
+      "reproduce": [
+        "选中 Java 程序设计课程资料。",
+        "发送示例问题并打开返回的引用。",
+        "分别核对课件依据和新增的通用背景。"
+      ]
+    },
+    {
+      "id": "KN-LYC-01",
+      "mode": "knowledge",
+      "title": "栈与队列：从概念对照到出栈辨误",
+      "context": "数据结构 · 连续课程问答",
+      "description": "录屏节选展示学生如何从栈与队列的概念追问到具体出栈次序。",
+      "requirements": "有栈与队列内容的课程讲义，并进入该课程的知识学习模式。",
+      "prompt": "根据课件比较栈和队列的基本操作，并说明差别。",
+      "followUp": "如果 1、2、3 依次进栈，3、1、2 能否成为出栈顺序？请解释原因。",
+      "steps": [
+        "先看学生追问出栈顺序。",
+        "对照回答里不可行的 3、1、2 与引用信息。"
+      ],
+      "checkpoint": "系统沿用前文的栈与队列语境解释原因。完整对话和最后整理的复习提纲可在源素材查看。",
+      "video": {
+        "src": "media/KN-LYC-01/preview.mp4",
+        "poster": "media/KN-LYC-01/preview.jpg"
+      },
+      "screenshots": [
+        {
+          "src": "media/KN-LYC-01/preview.jpg",
+          "title": "出栈序列辨误",
+          "caption": "原录屏局部。回答解释为什么 3、1、2 无法按题设出栈。"
+        }
+      ],
+      "reproduce": [
+        "用数据结构课程讲义对照栈和队列。",
+        "在同一会话追问出栈顺序和原因，核对引用。",
+        "请智能体用前面的问答整理一份复习提纲。"
+      ],
+      "source": "https://github.com/Zhuuuuu55/EduNexus/tree/865888bfa91f4a7828d0072653d624c024f78691/knowledge-learning-showcase",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-28",
+      "revision": "865888bfa91f4a7828d0072653d624c024f78691"
+    },
+    {
+      "id": "OJ-02",
+      "mode": "algorithm",
+      "title": "冒泡排序：看懂第一次交换",
+      "context": "数据结构 · 数字人算法实验室",
+      "description": "数组状态、代码高亮和数字人讲解对齐到同一次比较。",
+      "requirements": "数字人算法实验室的冒泡排序练习。",
+      "steps": [
+        "看数组前两项 5 和 1。",
+        "对照高亮的条件语句，听这一轮的讲解。"
+      ],
+      "checkpoint": "升序排列时 5 大于 1，两项应该交换。",
+      "source": "https://github.com/Zhuuuuu55/EduNexus/blob/a91ded8/digital-human/algorithm.html",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-27",
+      "revision": "digital/a91ded8",
+      "screenshots": [
+        {
+          "src": "media/OJ-02/algorithm.jpg",
+          "caption": "冒泡排序：看懂第一次交换"
+        }
+      ],
+      "video": {
+        "src": "media/OJ-02/algorithm.mp4",
+        "poster": "media/OJ-02/algorithm.jpg",
+        "caption": "数组状态、代码高亮和数字人讲解对齐到同一次比较。"
+      },
+      "reproduce": [
+        "打开算法实验室并选择冒泡排序。",
+        "开始数字人讲解，把注意力放在前两项。",
+        "推进一步，对照数组变化和代码高亮。"
+      ]
+    },
+    {
+      "id": "OJ-03",
+      "mode": "algorithm",
+      "title": "《两数合计》用真实提交核对程序",
+      "context": "算法练习 · Python 判题",
+      "description": "用独立题库用例执行实际提交，将判定返回到练习页。",
+      "requirements": "算法练习中的《两数合计》，提交语言选择 Python。",
+      "steps": [
+        "打开题目并提交程序。",
+        "在提交结果中核对状态及通过的用例数。"
+      ],
+      "checkpoint": "本地正式判题为通过，3 个用例全部通过。",
+      "screenshots": [
+        {
+          "src": "media/OJ-03/oj-001-submit.jpg",
+          "title": "协作组实录 · 《两数合计》正式判题",
+          "caption": "同一小题 oj-001 的实机提交，三个测试点全部通过。"
+        }
+      ],
+      "receipt": {
+        "value": "3 / 3",
+        "label": "正式判题用例通过",
+        "rows": [
+          [
+            "题目",
+            "两数合计"
+          ],
+          [
+            "提交语言",
+            "Python"
+          ],
+          [
+            "判定",
+            "通过（Accepted）"
+          ]
+        ]
+      },
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "local-dev-20261125",
+      "reproduce": [
+        "在算法练习中打开「两数合计」。",
+        "用 Python 完成题目并正式提交。",
+        "打开提交结果查看三个用例的判定。"
+      ]
+    },
+    {
+      "id": "ZOJ-12",
+      "mode": "algorithm",
+      "caseGroup": "实验室",
+      "title": "在实验室单步观察最大值更新",
+      "context": "算法导师与 OJ · 实验室",
+      "description": "截图可见数组、初始化状态、对应教学代码和播放控制。预测挑战另见复测截图。",
+      "requirements": "已部署的 EduNexus 工作台及对应资料或题库。",
+      "steps": [
+        "进入算法实验室，选择《最高分》。"
+      ],
+      "reproduce": [
+        "进入算法实验室，选择《最高分》。"
+      ],
+      "checkpoint": "截图可见数组、初始化状态、对应教学代码和播放控制。预测挑战另见复测截图。",
+      "source": "https://github.com/zyh-cv/EduNexus/blob/61ef3876be796b4fce952ad3757d3869f6520b1a/assets/algorithm-oj/clip-12.jpg",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-26",
+      "revision": "61ef3876be796b4fce952ad3757d3869f6520b1a",
+      "screenshots": [
+        {
+          "src": "media/ZOJ-12/clip-12.jpg",
+          "caption": "在实验室单步观察最大值更新 · 实机截图"
+        }
+      ]
+    },
+    {
+      "id": "PT-01",
+      "mode": "presentation",
+      "title": "生成后如何审阅与修改课件",
+      "context": "PPT 制作 · 《二分查找入门》",
+      "description": "这是实际导出的可编辑初稿。教师可以修改文字和图形，图中高亮的中点需要校正。",
+      "requirements": "一条授课需求。示例课件为 16:9 单页 PPTX。",
+      "prompt": "请直接生成一页可编辑PPTX，题目是“二分查找入门”，只包含有序的前提、中点比较与缩小区间。默认16:9、浅色教学风格，其他细节授权你自行决定，无需补问。",
+      "followUp": "校正图示的中点并保留每个元素的可编辑性。",
+      "steps": [
+        "依次确认提纲、正文和讲稿，再生成课件。",
+        "打开下载的 PPTX，单独选择文字与图形进行修改。"
+      ],
+      "checkpoint": "原稿标记了 12。按图中两端计算，中点应为 16。",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "local-dev-20261125",
+      "screenshots": [
+        {
+          "src": "media/PT-01/actual-ppt.png",
+          "caption": "生成课件后，教师还能改什么？"
+        }
+      ],
+      "reproduce": [
+        "在 PPT 制作模式发送示例输入。",
+        "依次确认提纲和正文。",
+        "下载成品，单独选中文字或形状并校对中点。"
+      ]
+    },
+    {
+      "id": "PT-02",
+      "mode": "presentation",
+      "title": "预览翻页、核对大纲与下载",
+      "context": "PPT 制作 · 《开学安全提醒》",
+      "description": "从产物书架打开已生成的课件，预览与大纲同时显示。",
+      "requirements": "产物书架里一份可预览的 PPTX。",
+      "steps": [
+        "查看截图右侧的大纲和底部的翻页位置。",
+        "翻看五页，并比对两个下载入口返回的文件。"
+      ],
+      "checkpoint": "本地验收五页均可查看，两处下载得到相同文件。",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-26",
+      "revision": "local-dev-20261125",
+      "screenshots": [
+        {
+          "src": "media/PT-02/example.webp",
+          "caption": "预览翻页、核对大纲与下载"
+        }
+      ],
+      "reproduce": [
+        "从产物书架打开《开学安全提醒》。",
+        "预览逐页翻到第 2 页并对照右侧大纲。",
+        "比较预览窗与产物详情两个下载入口。"
+      ]
+    },
+    {
+      "id": "PT-03",
+      "mode": "presentation",
+      "title": "从教学目标到提纲确认",
+      "context": "PPT 制作 · 二分查找课件生成对话",
+      "description": "教师先给出单页课件的范围，确认提纲与正文，最后获得 PPTX。",
+      "requirements": "工作台的 PPT 制作模式。",
+      "steps": [
+        "先看教师对内容与页数的要求。",
+        "核对对话中的提纲确认与后续正文确认。",
+        "在结尾找到可下载的 PPTX 交付卡。"
+      ],
+      "checkpoint": "截取自《二分查找入门》的生成对话。同一份 PPTX 的成品截图见「生成课件后，教师还能改什么？」。",
+      "screenshots": [
+        {
+          "src": "media/PT-03/example.webp",
+          "caption": "《二分查找入门》的生成对话和 PPTX 交付。"
+        }
+      ],
+      "reproduce": [
+        "在 PPT 模式提交一页课件的内容要求。",
+        "确认提纲，再审阅正文与讲稿。",
+        "生成并下载实际文件。"
+      ],
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "local-dev-20261125"
+    },
+    {
+      "id": "ZAF-01",
+      "mode": "affairs",
+      "caseGroup": "培养方案",
+      "title": "缺少专业时先补问",
+      "context": "公共事务 · 培养方案",
+      "description": "补充普通计科的专业与班型后，沿用已输入的 2025 级并续答课表。",
+      "requirements": "已部署的 EduNexus 工作台及对应资料或题库。",
+      "steps": [
+        "在公共事务模式输入所示问题。",
+        "补充「计算机科学与技术普通班」，查看是否沿用已知的年级。"
+      ],
+      "reproduce": [
+        "在公共事务模式输入所示问题。",
+        "补充「计算机科学与技术普通班」，查看是否沿用已知的年级。"
+      ],
+      "checkpoint": "补充普通计科的专业与班型后，沿用已输入的 2025 级并续答课表。",
+      "source": "https://github.com/zyh-cv/EduNexus/blob/61ef3876be796b4fce952ad3757d3869f6520b1a/index.html#L1096",
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "61ef3876be796b4fce952ad3757d3869f6520b1a",
+      "prompt": "25级课程",
+      "followUp": "计算机科学与技术普通班",
+      "video": {
+        "src": "media/ZAF-01/recording.mp4",
+        "poster": "media/ZAF-01/poster.jpg"
+      },
+      "screenshots": [
+        {
+          "src": "media/ZAF-01/poster.jpg",
+          "caption": "缺少专业时先补问 · 录屏画面"
+        }
+      ]
+    },
+    {
+      "id": "AF-01",
+      "mode": "affairs",
+      "title": "毕业学分要求按届别和专业核对",
+      "context": "校园公共事务 · 培养方案",
+      "description": "确定适用届别、专业和学历后，回答回到相应培养方案。",
+      "requirements": "可访问的正式培养方案。",
+      "prompt": "2023 级计算机科学与技术专业本科生毕业需要多少学分？",
+      "followUp": "我想分别核对课内与课外学分，请指明对应条款。",
+      "steps": [
+        "在问题中写清届别、专业与本科身份。",
+        "查看回答引用，逐项对照培养方案原文。"
+      ],
+      "checkpoint": "回执包含 11 条引用。具体毕业要求以适用文件为准。",
+      "screenshots": [
+        {
+          "src": "media/AF-01/example.webp",
+          "title": "新版工作台 · 毕业学分查证",
+          "caption": "查看回答采用的届别、专业及课内外学分。"
+        }
+      ],
+      "receipt": {
+        "value": "11 条引用",
+        "label": "按 2023 级计算机科学与技术专业培养方案查询",
+        "rows": [
+          [
+            "适用身份",
+            "本科生"
+          ],
+          [
+            "查阅条目",
+            "课内与课外学分要求"
+          ]
+        ]
+      },
+      "status": "ready",
+      "release": "public",
+      "verifiedAt": "2026-11-25",
+      "revision": "local-dev-20261125",
+      "reproduce": [
+        "进入公共事务并选择可用的培养方案。",
+        "发送示例问题，确认回答注明届别和专业。",
+        "打开引用逐项核对课内外要求。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+:root {
+  --brand: #377d6d;
+  --brand-deep: #245c50;
+  --brand-soft: #e2eee6;
+  --brand-tint: #eff6ef;
+  --ink: #1b3430;
+  --ink-soft: #465f58;
+  --ink-faint: #526b63;
+  --paper: #f4f8f3;
+  --card: #fcfdf9;
+  --line: #d4e3d9;
+  --shadow: 0 12px 32px #25473712;
+  --shadow-lg: 0 24px 66px #234c3925;
+  --celadon-paper-image: url("img/celadon-paper.webp");
+  --celadon-nav: #f8fcf7ed;
+  --celadon-accent-edge: #aac9b8;
+}
+
+.nav, .deck-header, .deck-footer {
+  background: var(--celadon-nav);
+  border-color: var(--line);
+}
+.nav-cta, .deck-controls [data-next] {
+  background: linear-gradient(135deg, #2a7466, #245c50);
+  color: #fff;
+  border-color: var(--brand-deep);
+  box-shadow: 0 5px 15px #245c5024;
+}
+.nav-cta:hover, .deck-controls [data-next]:enabled:hover {
+  background: #204f45;
+  color: #fff;
+}
+.hero::before {
+  background:
+    linear-gradient(108deg, #f8fcf3e6, #eff8eef0 42%, #d9eee07a),
+    var(--celadon-paper-image) center / cover;
+}
+.hero::after { background-image: none; }
+.hero h1 em, .sec-num { color: var(--brand-deep); }
+.chip { background: #fbfcf8de; border-color: var(--line); }
+.media video, .media img, .deck-slide .media video { background: #e7efe8; }
+.media figcaption, .figure figcaption { background: #f8fbf5; }
+.explain .meta span { border: 1px solid #d1e4d8; }
+th, td code, p code, li code { background: var(--brand-tint); color: var(--brand-deep); }
+td code, p code, li code { border-color: var(--line); }
+
+.tab:hover, .deck-body .demo-tabs .tab:hover {
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+}
+.tab[aria-selected="true"], .deck-body .demo-tabs .tab[aria-selected="true"], .deck-header [data-point][aria-current] {
+  background: var(--brand-soft);
+  border-color: var(--celadon-accent-edge);
+  color: var(--brand-deep);
+  box-shadow: none;
+}
+.tab[aria-selected="true"] .n { color: var(--brand-deep); }
+
+.deck-body { background: #dfede3; }
+.deck-stage {
+  background:
+    linear-gradient(120deg, #f8fbf5f1, #edf6ecdf),
+    var(--celadon-paper-image) center / cover;
+}
+.deck-body button:focus-visible, .deck-body select:focus-visible,
+.deck-body a:focus-visible, .tab:focus-visible, a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.design-notes article, .paper-takeaways article { border-color: var(--celadon-accent-edge); }
+.paper-takeaways article { border-radius: 4px 4px 10px 10px; }

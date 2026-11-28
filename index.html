@@ -2,20 +2,20 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EduNexus 智联教枢 — 把问题、资料与课程收进一个能核对的答案</title>
-<meta name="description" content="MAIR·EduNexus 智联教枢：面向高校学习、教学与校园事务的多智能体工作台。公共事务、知识学习、PPT 制作、算法练习四种模式，回答限定在你提供的资料范围内。">
+<title>MAIR·EduNexus 智联教枢 · 高校教学智能体平台</title>
+<meta name="description" content="华中科技大学 MAIR 实验室的教学智能体平台。在线体验 AI 模拟课堂、知识学习、算法导师与 OJ、PPT 制作和公共事务。">
 <meta property="og:title" content="MAIR·EduNexus 智联教枢">
-<meta property="og:description" content="把问题、资料与课程收进一个能核对的答案。面向高校学习、教学与校园事务的多智能体工作台。">
+<meta property="og:description" content="用现有课件开展互动课堂，按讲义查证，运行代码并核对答案。查看五项功能与交互演示。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bearcoder6.github.io/EduNexus-homepage/">
+<meta property="og:image" content="https://bearcoder6.github.io/EduNexus-homepage/assets/images/hero-workbench.webp">
+<link rel="canonical" href="https://bearcoder6.github.io/EduNexus-homepage/">
 <meta name="theme-color" content="#0B9E88">
 <link rel="stylesheet" href="assets/edunexus-ui.css">
+<link rel="stylesheet" href="assets/fonts/homepage-fonts.css">
+<link rel="stylesheet" href="assets/demo-library/library.css">
+<link rel="stylesheet" href="assets/feature-overview.css">
 <link rel="icon" type="image/png" href="assets/images/edunexus-logo-mark-jade.png">
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<!-- 字体非阻塞加载：先渲染系统字体，字体到位后无闪烁切换（避免 4G 下首屏被字体请求卡住） -->
-<link rel="preload" as="style" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap"></noscript>
-<!-- 首屏主图提前拉取，缩短 LCP -->
 <style>
 /* ============================================================
    MAIR·EduNexus 智联教枢 — 产品介绍主页 v4
@@ -35,8 +35,8 @@
   --purple:#7B6CE8;
   --blue:#3D8FE0;
   --amber:#E08A3C;
-  --font-display:"Noto Serif SC","Songti SC","SimSun",serif;
-  --font-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-display:"EduNexus Serif",var(--font-body);
+  --font-body:"Space Grotesk Variable","EduNexus Sans",system-ui,sans-serif;
   --radius:20px;
   --shadow:0 10px 34px rgba(19,38,59,.07);
   --shadow-lg:0 24px 60px rgba(19,38,59,.12);
@@ -58,7 +58,7 @@ section{scroll-margin-top:84px}
 /* ============ 顶部导航 ============ */
 .nav{position:sticky;top:0;z-index:50;isolation:isolate;background:rgba(247,250,249,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(19,38,59,.06)}
 .nav-inner{display:flex;align-items:center;gap:26px;height:68px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:18px;letter-spacing:-.025em}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#12B49C,#0B9E88);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 6px 16px rgba(11,158,136,.35)}
 .brand-mark.brand-logo{width:38px;height:38px;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 .brand-mark.brand-logo img{display:block;width:38px;height:38px;object-fit:contain}
@@ -99,8 +99,8 @@ section{scroll-margin-top:84px}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--brand-deep);text-transform:uppercase;margin-bottom:22px}
 .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--brand),transparent)}
-.hero h1{font-family:var(--font-display);font-weight:900;font-size:clamp(2.7rem,5.2vw,4.35rem);line-height:1.12;letter-spacing:.005em;color:var(--ink)}
-.hero h1 .zh{display:block;font-size:.6em;font-weight:700;color:var(--brand-deep);margin-top:12px;letter-spacing:.14em;font-style:normal}
+.hero h1{font-family:var(--font-body);font-weight:600;font-size:clamp(2.7rem,5.2vw,4.35rem);line-height:1.13;letter-spacing:-.04em;color:var(--ink)}
+.hero h1 .zh{display:block;font-family:var(--font-display);font-size:.62em;font-weight:600;color:var(--brand-deep);margin-top:12px;letter-spacing:.035em;font-style:normal}
 .hero-slogan{font-family:var(--font-display);font-size:clamp(1.18rem,2vw,1.5rem);font-weight:600;color:var(--ink);margin-top:24px;line-height:1.5}
 .hero-slogan em{font-style:normal;color:var(--brand);border-bottom:3px solid var(--brand-soft)}
 .hero-sub{color:var(--ink-soft);font-size:clamp(.98rem,1.35vw,1.08rem);margin-top:16px;max-width:52ch}
@@ -144,23 +144,21 @@ section{scroll-margin-top:84px}
 
 /* Hero 界面框架 */
 .hero-visual{position:relative;min-width:0}
-.hero-grid{display:flex;flex-direction:column;gap:42px;align-items:stretch}
-.hero-visual{order:0;width:100%;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px 50px;align-items:end}
 .hero-copy{display:contents}
-.hero-heading{order:0;width:100%;text-align:left}
-.hero-details{order:2;width:100%;max-width:780px;align-self:flex-start;text-align:left;padding-top:2px}
-.hero-visual{order:1}
+.hero-heading,.hero-details{min-width:0;text-align:left}
+.hero-details{padding-bottom:13px}
+.hero-visual{grid-column:1 / -1;width:100%;margin:0}
 .hero-copy .hero-sub{max-width:52ch}
 .hero-copy .hero-ctas{justify-content:flex-start}
 .hero-copy .hero-note{justify-content:flex-start}
-.hero-copy .role-entries{display:none}
 .hero-copy .eyebrow{margin-bottom:18px}
 .hero-copy .hero-slogan{margin-top:18px}
 .hero-visual .browser{width:100%}
 .hero>.wrap{max-width:1420px;padding-left:32px;padding-right:32px}
 .hero-visual .real-platform-toolbar{display:none}
-.hero-visual .real-platform-window{min-height:860px;border:0;border-radius:0;box-shadow:none;background:transparent}
-.hero-visual .real-platform-viewport{height:820px;border-radius:0;background:transparent}
+.hero-visual .real-platform-window{min-height:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.hero-visual .real-platform-viewport{height:clamp(350px,49vw,680px);border-radius:0;background:transparent}
 .hero-visual .hero-showcase-slot{height:100%;border-radius:0}
 .hero-visual .hero-showcase-slot iframe{display:block;width:100%;height:100%;border:0}
 .browser{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
@@ -180,8 +178,8 @@ section{scroll-margin-top:84px}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:980px){
   .hero{padding:64px 0 72px}
-  .hero-grid{gap:38px}
-  .hero-visual{order:0;max-width:none;margin:0 auto}
+  .hero-grid{grid-template-columns:1fr;gap:25px}
+  .hero-visual{max-width:none;margin:0 auto}
   .hero-copy{padding-top:0}
   .fc1{left:6px}
   .fc2{right:6px}
@@ -204,7 +202,7 @@ section{scroll-margin-top:84px}
 .sec-head{max-width:740px;margin-bottom:56px}
 .sec-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.2em;color:var(--brand-deep);text-transform:uppercase;margin-bottom:16px}
 .sec-eyebrow::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--brand)}
-.sec-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.85rem,3.3vw,2.6rem);line-height:1.26;letter-spacing:.005em}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.85rem,3.3vw,2.6rem);line-height:1.22;letter-spacing:.01em}
 .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.05rem}
 
 /* ============ 四种模式 ============ */
@@ -266,7 +264,7 @@ section{scroll-margin-top:84px}
 .classroom-shot [data-shot]{border-radius:18px;overflow:hidden;background:#f7faf9;aspect-ratio:1920/945}
 .classroom-shot img{display:block;width:100%;height:auto;min-height:0;object-fit:contain;object-position:center}
 .classroom-copy .feature-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 28px}
-@media(max-width:820px){.feature-cinema-stage{padding:8px;border-radius:18px}.feature-cinema-stage [data-shot],.classroom-shot [data-shot]{aspect-ratio:1920/945}.feature-cinema-stage img,.classroom-shot img{min-height:0}.classroom-copy .feature-list{grid-template-columns:1fr}}
+@media(max-width:820px){.feature-cinema-stage{padding:8px;border-radius:18px}.feature-cinema-stage [data-shot],.classroom-shot [data-shot]{width:100%;min-height:0;aspect-ratio:1920/945}.feature-cinema-stage img,.classroom-shot img{min-height:0}.classroom-copy .feature-list{grid-template-columns:1fr}}
 
 /* ============ 交互演示 · 还原真实工作台 ============ */
 .demo-sec{background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(242,247,246,.90) 100%);border-top:1px solid var(--line)}
@@ -744,18 +742,15 @@ section{scroll-margin-top:84px}
       <span>MAIR·EduNexus<em class="brand-sub">智联教枢</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <a href="#demo">产品体验</a>
-      <a href="#modes">产品功能</a>
-      <a href="#classroom">AI 模拟课堂</a>
-      <a href="#scenes">应用场景</a>
-      <a href="#workflow">使用流程</a>
-      <a href="#tech">技术特点</a>
-      <a href="#roadmap">开放计划</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#tech">技术架构</a>
+      <a href="#modes">功能总览</a>
+      <a href="#roadmap">试点与开放</a>
       <div class="experience-menu" data-experience-menu>
         <button class="nav-cta experience-trigger" type="button" aria-haspopup="menu" aria-expanded="false">立即体验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
         <div class="experience-options" role="menu" aria-label="选择体验入口">
-          <a class="experience-option" role="menuitem" href="http://222.20.95.156:41448/" target="_blank" rel="noopener"><strong>校园正式版</strong><span>仅限华科校园网访问</span></a>
-          <a class="experience-option" role="menuitem" href="https://judge.edunexus.vip/" target="_blank" rel="noopener"><strong>校外测试版</strong><span>用于校外网络测试使用</span></a>
+          <a class="experience-option" role="menuitem" href="#demo"><strong>体验示例工作台</strong><span>浏览器直接打开，免登录</span></a>
+          <a class="experience-option" role="menuitem" href="#start"><strong>校园网试用</strong><span>查看校内访问方式</span></a>
         </div>
       </div>
     </nav>
@@ -773,78 +768,16 @@ section{scroll-margin-top:84px}
       <div class="hero-heading">
         <span class="eyebrow">MAIR@HUST · 校园网内测</span>
         <h1>MAIR·EduNexus<em class="zh">智联教枢</em></h1>
-        <p class="hero-slogan">把问题、资料与课程<br>收进一个<em>能核对的答案</em></p>
+        <p class="hero-slogan">把课堂里的问题<br>变成<em>可以动手的学习</em></p>
       </div>
       <div class="hero-details">
-      <p class="hero-sub" style="cursor: text;">面向高校学习、教学与校园事务的<b>多智能体工作台</b>。课程问答、事务咨询、PPT 制作、算法练习与 AI 模拟课堂，从一句自然语言开始——回答限定在你提供的课程资料与校园官方文件内，每一步都可核对。</p>
+      <p class="hero-sub">面向高校师生。上课时可以插问，课后能沿引用查回讲义，编程练习可提交判题。教师可以审定提纲，再生成可编辑课件。</p>
       <div class="hero-ctas">
-        <div class="experience-menu" data-experience-menu>
-          <button class="btn btn-primary experience-trigger" type="button" aria-haspopup="menu" aria-expanded="false">立即体验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-          <div class="experience-options" role="menu" aria-label="选择体验入口">
-            <a class="experience-option" role="menuitem" href="http://222.20.95.156:41448/" target="_blank" rel="noopener"><strong>校园正式版</strong><span>仅限华科校园网访问</span></a>
-            <a class="experience-option" role="menuitem" href="https://judge.edunexus.vip/" target="_blank" rel="noopener"><strong>校外测试版</strong><span>用于校外网络测试使用</span></a>
-          </div>
-        </div>
+        <a class="btn btn-primary" href="#demo">体验示例工作台 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a class="btn btn-ghost" href="#modes">看功能演示 <span aria-hidden="true">↓</span></a>
       </div>
 
-      <!-- 角色入口：点击在原位展开「这个角色能做什么」，不跳转到别处 -->
-      <div class="role-entries" id="roleEntries">
-        <div class="role-entry" data-role="student">
-          <button type="button" class="re-head" aria-expanded="false">
-            <span class="re-ico"><svg class="icon" aria-hidden="true"><use href="#i-grad"></use></svg></span>
-            <span class="re-body"><b>我是学生</b><span>问课程、写代码、做自测，一次问到底</span></span>
-            <svg class="icon re-go" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
-          <div class="re-panel"><div class="re-panel-in"><div class="re-panel-body">
-            <p class="re-cap">这个角色能做什么</p>
-            <ul class="re-list">
-              <li><b>课程问答与资料解读</b>：围绕你指定的课程资料提问，结论逐条回到原文位置</li>
-              <li><b>AI 笔记、自测题与学习路线</b>：问答沉淀成笔记与复习卡，按目标排出学习顺序</li>
-              <li><b>编程题解题与代码讲解</b>：解题、讲代码、实验排错，代码在沙箱里跑过再给结论</li>
-              <li><b>AI 模拟课堂、个人资料空间</b>：和虚拟师生对话练习，个人的会话、附件与笔记单独存放</li>
-            </ul>
-            <p class="re-bound"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>只能访问被授权的课程资料与自己上传的个人资料，看不到其他用户的内容。</p>
-          </div></div></div>
-        </div>
-
-        <div class="role-entry" data-role="teacher">
-          <button type="button" class="re-head" aria-expanded="false">
-            <span class="re-ico"><svg class="icon" aria-hidden="true"><use href="#i-teacher"></use></svg></span>
-            <span class="re-body"><b>我是教师 / 助教</b><span>课件、讲稿、Quiz 生成，问题沉淀成资产</span></span>
-            <svg class="icon re-go" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
-          <div class="re-panel"><div class="re-panel-in"><div class="re-panel-body">
-            <p class="re-cap">这个角色能做什么</p>
-            <ul class="re-list">
-              <li><b>课件、教案与讲稿生成</b>：从课程资料出发生成教学内容与演示文稿，逐页可改</li>
-              <li><b>Quiz、作业说明与实验指导</b>：按章节出题与说明，可替换为你的课程风格</li>
-              <li><b>课程资料治理</b>：管理课程资料的结构与版本，补齐缺口、修订过时内容</li>
-              <li><b>学生问题洞察与教学分析看板</b>：看到高频困惑、章节难点与实验错误热点</li>
-              <li><b>问题沉淀与答疑运营（助教）</b>：学生问题去标识化、聚类去重，形成 FAQ 候选、误区库与典型错误库</li>
-            </ul>
-            <p class="re-bound"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>生成内容与资料改动都需经你确认后才生效，AI 不替代你的最终判断；问题沉淀不公开学生隐私、不直接改课程资料。</p>
-          </div></div></div>
-        </div>
-
-        <div class="role-entry" data-role="staff">
-          <button type="button" class="re-head" aria-expanded="false">
-            <span class="re-ico"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
-            <span class="re-body"><b>我是公共事务人员</b><span>政策文件与办事流程，维护一次，回答处处一致</span></span>
-            <svg class="icon re-go" aria-hidden="true"><use href="#i-chevron"></use></svg>
-          </button>
-          <div class="re-panel"><div class="re-panel-in"><div class="re-panel-body">
-            <p class="re-cap">这个角色能做什么</p>
-            <ul class="re-list">
-              <li><b>政策文件维护</b>：把学生手册、培养方案、奖助与办事流程整理为可检索的知识库</li>
-              <li><b>事务知识库与流程问答维护</b>：持续更新问答范围与口径，保证前后一致</li>
-              <li><b>高频事务统计</b>：看到学生最常问什么，据此补充说明或调整流程</li>
-            </ul>
-            <p class="re-bound"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>回答只能引用已发布生效的政策文件，不覆盖在校外或未生效的版本。</p>
-          </div></div></div>
-        </div>
-      </div>
-
-      <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>使用学校账号进入，对话、文件与产物按账号隔离</p>
+      <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>公开演示可直接体验。校内工作台使用学校账号。</p>
       </div>
     </div>
     <div class="hero-visual">
@@ -852,7 +785,7 @@ section{scroll-margin-top:84px}
         <div class="browser-bar">
           <span class="bb-dots"><i></i><i></i><i></i></span>
           <span class="bb-url">EduNexus 智联教枢 · 统一工作台</span>
-          <span class="bb-tag">内测中</span>
+          <span class="bb-tag">交互预览</span>
         </div>
         <div class="real-platform-window" data-platform-window aria-label="EduNexus 真实前端结构预览">
           <div class="real-platform-toolbar"><span class="real-platform-dots"><i></i><i></i><i></i></span><span class="real-platform-url">EduNexus · 统一工作台</span><span class="real-platform-status">交互界面预览</span></div>
@@ -870,402 +803,136 @@ section{scroll-margin-top:84px}
   </div>
 </section>
 
-<!-- ===== 能力速览 ===== -->
-<div class="cap-strip">
-  <div class="wrap cap-inner">
-    <span class="cap-label">一站式能力</span>
-    <span class="cap-pill">课程问答</span>
-    <span class="cap-pill">学习计划</span>
-    <span class="cap-pill">笔记与复习卡</span>
-    <span class="cap-pill">PPT 生成</span>
-    <span class="cap-pill">代码运行验证</span>
-    <span class="cap-pill">OJ 代码可视化</span>
-    <span class="cap-pill">校园事务咨询</span>
-    <span class="cap-pill">AI 模拟课堂</span>
-    <span class="cap-pill">数字人播报</span>
-  </div>
-</div>
-
-<!-- ===== 产品体验 · 只读工作台剧场 ===== -->
-<section class="section demo-sec" id="demo">
+<section class="section homepage-context" id="scenes" aria-labelledby="context-title">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">从这里开始</span>
-      <h2>所思，皆有回响</h2>
-      <p>选择一个模式，查看一个已验证案例。</p>
-    </div>
-
-    <div class="demo reveal">
-      <div class="browser demo-browser">
-        <div class="browser-bar">
-          <span class="bb-dots"><i></i><i></i><i></i></span>
-          <span class="bb-url">EduNexus 智联教枢 · 统一工作台</span>
-        </div>
-
-        <div class="demo-stage demo-production-stage" id="demoStage">
-          <iframe class="demo-production-frame" src="demo-workspace-preview.html?mode=public" title="EduNexus 真实工作台四模式体验"></iframe>
-        </div>
+    <p class="sec-eyebrow">计算机教学场景</p>
+    <div class="context-heading">
+      <h2 id="context-title">把及时反馈带进<br>计算机专业课</h2>
+      <div class="context-lead">
+        <p>华中科技大学在 2026 级本科培养方案修订中提出，用学科大模型、智能体等工具支持交互式教学。我们从计算机专业课出发，让学生能边学边问、动手验证，也让教师能复用改好的讲稿和课件。</p>
+        <a href="https://ugs.hust.edu.cn/info/1142/7415.htm">查看学校通知 <span aria-hidden="true">↗</span></a>
       </div>
-
-      <p class="demo-foot">四个模式共用同一套工作台组件，切换模式后会自动呈现一组代表性工作流，帮助你快速理解每种模式适合处理什么问题。</p>
     </div>
+    <ul class="context-roles">
+      <li><span>学生</span><strong>知道自己错在哪一步</strong><p>查讲义、看算法推演，改完代码后用正式判题确认。</p></li>
+      <li><span>教师与助教</span><strong>从草稿到可用的教学材料</strong><p>审提纲与正文，下载可编辑课件。上课时可演示算法，也可从课件页发起追问。</p></li>
+      <li><span>院系与公共事务</span><strong>用对应的文件回答问题</strong><p>按专业、届别和资料版本，核对培养方案、学分要求和办事依据。</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ===== 四种模式 ===== -->
-<section class="section" id="modes">
+<section class="section homepage-architecture" id="tech" aria-labelledby="architecture-title">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">产品功能</span>
-      <h2>四种模式，把一件事回答得更准</h2>
-      <p>公共事务、知识学习、PPT 制作、算法练习，各自封装成一套固定的工作方式：管住该查哪些资料、按什么格式给答案，所以同一个问题每次都能答得具体、答得一致。</p>
+    <p class="sec-eyebrow">技术架构与创新</p>
+    <div class="context-heading">
+      <h2 id="architecture-title">从一次提问到可核对的结果</h2>
+      <p>同一个工作台保留课程、当前页和任务状态。身份与资料权限由平台核验，执行过程和交付结果可以回看。</p>
     </div>
-    <div class="modes-grid">
-      <!-- 公共事务 -->
-      <article class="mode-card reveal">
-        <div class="mode-shot">
-          <span class="mode-num">01 · 公共事务</span>
-          <div data-shot="公共事务业务示意图" data-ratio="16:9">
-            <img src="assets/images/feature-public-affairs.png" width="1680" height="945" loading="lazy" decoding="async" alt="公共事务模式业务示意图：政策资料、来源核验与办理步骤形成闭环" onerror="this.closest('[data-shot]').classList.add('is-missing')">
+    <div class="architecture-grid" id="workflow">
+      <ol class="architecture-flow" aria-label="平台三层架构">
+        <li><span>01 · Host</span><div><strong>确定上下文与权限</strong><p>识别用户、课程和可访问资料，检查结果是否可以交付。</p></div></li>
+        <li><span>02 · Harness</span><div><strong>组织一次完整执行</strong><p>管理补问、工具、任务进度和中断恢复。</p></div></li>
+        <li><span>03 · Domain</span><div><strong>按场景交付</strong><p>课程解释保留引用，算法练习返回评测，课件制作交付可编辑文件。</p></div></li>
+      </ol>
+      <div class="architecture-notes">
+        <article><h3>证据随回答交付</h3><p>知识学习保留课程资料引用。公共事务还要核对文件版本与适用身份。</p></article>
+        <article><h3>讲解与操作共享状态</h3><p>课堂用当前页定位讲稿。算法实验室用当前步骤对齐图示、代码和讲解。</p></article>
+        <article><h3>离线评测改进执行策略</h3><p>以会话历史读取为例，用执行记录发现重复工作，再用留出样本、输出对照和权限检查验证改动。</p></article>
+      </div>
+    </div>
+    <details class="feature-design-detail">
+      <summary>数字人语音播放链路</summary>
+      <figure>
+        <img src="assets/images/digital-human-voice-flow.png" alt="课件页或算法步骤提供讲授上下文。语音网关生成音频，数字人渲染后通过 WebRTC 返回浏览器，播放状态再回传。" width="1920" height="819" loading="lazy" decoding="async">
+      </figure>
+    </details>
+  </div>
+</section>
+
+<section class="section homepage-features" id="modes" aria-labelledby="feature-title">
+  <div class="wrap feature-wrap">
+    <p class="sec-eyebrow">功能总览</p>
+    <div class="context-heading">
+      <h2 id="feature-title">从课堂到课后</h2>
+      <p class="feature-scroll-cue"><span aria-hidden="true">↓</span> 滚动观看，也可直达任一功能</p>
+    </div>
+    <nav class="feature-jumps" aria-label="直达五项功能">
+      <a href="#classroom"><strong>AI 模拟课堂</strong><span>逐页讲解与插问</span></a>
+      <a href="#knowledge"><strong>知识学习</strong><span>查讲义与追问</span></a>
+      <a href="#oj-visualization"><strong>算法导师与 OJ</strong><span>单步演示与判题</span></a>
+      <a href="#ppt-production"><strong>PPT 制作</strong><span>审稿与下载课件</span></a>
+      <a href="#campus-affairs"><strong>公共事务</strong><span>查适用的规定</span></a>
+    </nav>
+    <p data-feature-fallback hidden>功能演示暂未开放。</p>
+    <div class="feature-stage" data-feature-stage hidden>
+      <div class="feature-visual" data-feature-visual>
+        <header class="feature-current">
+          <h3 class="feature-name" data-current-feature></h3>
+          <div class="feature-controls">
+            <span data-feature-position class="feature-position"></span>
+            <button class="feature-toggle" type="button" data-film-toggle>暂停录屏</button>
           </div>
-        </div>
-        <div class="mode-body">
-          <span class="mode-tag"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>Policy · 制度与流程</span>
-          <h3 class="mode-title mt-public"><svg class="icon" aria-hidden="true"><use href="#i-doc"></use></svg>公共事务</h3>
-          <p class="mode-desc">校园政策、事务咨询与办事指引。基于学生手册、成长手册与培养方案，把政策文件整理成你真正能执行的步骤——需要什么材料、走什么流程、哪些事项要再确认。</p>
-          <p class="mode-out"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>答案卡固定给出适用对象、政策版本、材料清单与办理步骤</p>
-          <p class="mode-status"><span class="status-badge sb-live">已实现</span>请假 · 专业分流 · 学分认定 · 培养方案等高频事务</p>
-        </div>
-      </article>
-      <!-- 知识学习 -->
-      <article class="mode-card reveal reveal-d1">
-        <div class="mode-shot">
-          <span class="mode-num">02 · 知识学习</span>
-          <div data-shot="知识学习业务示意图" data-ratio="16:9">
-            <img src="assets/images/feature-knowledge-study.png" width="1680" height="945" loading="lazy" decoding="async" alt="知识学习模式业务示意图：课程章节结构、重点内容与复习卡片相互连接" onerror="this.closest('[data-shot]').classList.add('is-missing')">
+          <p class="feature-intro" data-feature-intro></p>
+        </header>
+        <figure class="feature-window">
+          <div class="feature-film">
+            <img data-film-poster alt="" decoding="async">
+            <video muted playsinline loop preload="none" aria-hidden="true"></video>
+            <div class="feature-receipt" hidden data-feature-receipt></div>
           </div>
-        </div>
-        <div class="mode-body">
-          <span class="mode-tag"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Course · 课程与学习</span>
-          <h3 class="mode-title mt-learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>知识学习</h3>
-          <p class="mode-desc">课程问答与长期学习陪伴。先确认本次的课程与资料范围，再逐条按页引用课程资料讲解——概念、例子、易错点分开说清；围绕同一门课连续追问，并按你的目标与时间生成可执行、可调整的学习计划。</p>
-          <p class="mode-out"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>结论逐条引用资料页码，答案沉淀为笔记与复习卡</p>
-          <p class="mode-status"><span class="status-badge sb-live">已实现</span>课程问答 · 资料解读 · AI 笔记 · 自测题 · 学习计划</p>
-        </div>
-      </article>
-      <!-- PPT 制作 -->
-      <article class="mode-card reveal">
-        <div class="mode-shot">
-          <span class="mode-num">03 · PPT 制作</span>
-          <div data-shot="PPT 制作业务示意图" data-ratio="16:9">
-            <img src="assets/images/feature-ppt-maker.png" width="1680" height="945" loading="lazy" decoding="async" alt="PPT 制作模式业务示意图：结构大纲、页面草图、讲稿与质量检查" onerror="this.closest('[data-shot]').classList.add('is-missing')">
-          </div>
-        </div>
-        <div class="mode-body">
-          <span class="mode-tag"><svg class="icon" aria-hidden="true"><use href="#i-slides"></use></svg>Create · 内容生成</span>
-          <h3 class="mode-title mt-ppt"><svg class="icon" aria-hidden="true"><use href="#i-slides"></use></svg>PPT 制作</h3>
-          <p class="mode-desc">从主题、资料与结构要求生成教学内容与演示文稿。先跟你确认需求，再给出逐页方案（每页目的、信息量、引用与讲稿），确认后才渲染成可继续编辑的 PPTX，最后做页面质量检查——而不是给你一张无法修改的图。</p>
-          <p class="mode-out"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>可编辑 PPTX，支持页级修改与版本保留</p>
-          <p class="mode-status"><span class="status-badge sb-live">已实现</span>课件 PPT · 教案与讲稿 · 班会 PPT · 汇报 PPT</p>
-        </div>
-      </article>
-      <!-- 算法练习 -->
-      <article class="mode-card reveal reveal-d1">
-        <div class="mode-shot">
-          <span class="mode-num">04 · 算法练习</span>
-          <div data-shot="算法练习业务示意图" data-ratio="16:9">
-            <img src="assets/images/feature-algorithm.png" width="1680" height="945" loading="lazy" decoding="async" alt="算法练习模式业务示意图：代码编辑、执行轨迹、变量状态与测试验证" onerror="this.closest('[data-shot]').classList.add('is-missing')">
-          </div>
-        </div>
-        <div class="mode-body">
-          <span class="mode-tag"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>Practice · 编程训练</span>
-          <h3 class="mode-title mt-code"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>算法练习</h3>
-          <p class="mode-desc">从题目解析到代码实现。C / C++ / Python / Java 四种语言的答案都要先在沙箱里编译运行、跑过可见测试，才标记为「已验证」；结论区分真实判题结果与 AI 辅助分析，不把解释当成实际执行。</p>
-          <p class="mode-out"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>四语言沙箱运行 · OJ 评测证据 · Python Tutor 代码执行可视化</p>
-          <p class="mode-status"><span class="status-badge sb-live">已实现</span>编程解题 · 代码讲解 · 实验排错 · 可视化调用栈与变量变化 · 错题复盘</p>
-        </div>
-      </article>
+        </figure>
+      </div>
+      <div class="feature-chapters" data-feature-chapters></div>
     </div>
   </div>
 </section>
 
-<!-- ===== OJ 代码可视化 · 独立工作区 ===== -->
-<section class="section feature-cinema" id="oj-visualization">
+<section class="feature-library" aria-label="产品体验">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">算法练习 · 独立工作区</span>
-      <h2>代码不是只给答案，还能看见它如何运行</h2>
-      <p>从题库进入 OJ 题目，在同一工作区读题、编辑、运行和提交；切到「代码可视化」，用当前代码与公开样例逐步观察调用栈、变量、对象与引用关系。可视化用于理解过程，最终对错仍以本平台评测为准。</p>
-    </div>
-    <figure class="feature-cinema-stage reveal">
-      <div data-shot="OJ 工作区：代码可视化动画" data-ratio="1920:945">
-        <img src="assets/images/oj-visualization.png" width="1920" height="945" loading="lazy" decoding="async" alt="OJ 工作区：代码可视化页签展示运行步骤、调用栈与变量变化" onerror="this.closest('[data-shot]').classList.add('is-missing')">
+    <details class="feature-resource" id="demo">
+      <summary class="feature-experience-card">
+        <img src="assets/images/hero-workbench.webp" alt="" loading="lazy" decoding="async">
+        <span><strong>体验四模式工作台</strong><small>免登录 · 可切换模式并查看预设对话</small></span>
+        <span class="feature-experience-arrow" aria-hidden="true">↓</span>
+      </summary>
+      <div class="demo-stage demo-production-stage">
+        <iframe class="demo-production-frame" loading="lazy" src="demo-workspace-preview.html?mode=public" title="EduNexus 四模式工作台交互演示"></iframe>
       </div>
-      <figcaption class="feature-cinema-caption"><strong>题目与导师 ↔ 代码可视化</strong><span>公开样例驱动 · 可暂停逐步查看 · 与正式评测结果区分</span></figcaption>
-    </figure>
+    </details>
   </div>
 </section>
 
-<!-- ===== AI 模拟课堂 ===== -->
-<section class="section classroom" id="classroom">
-  <div class="wrap classroom-grid">
-    <div class="classroom-shot reveal">
-      <div data-shot="AI 模拟课堂课件讲解页面" data-ratio="1920:945">
-        <img src="assets/images/ai-classroom.png" width="1920" height="945" loading="lazy" decoding="async" alt="AI 模拟课堂：课件讲解、讲稿、课堂 Agent 与提问区" onerror="this.closest('[data-shot]').classList.add('is-missing')">
-      </div>
-      <figcaption>AI 模拟课堂 · 围绕当前课件页面讲解与追问</figcaption>
-    </div>
-    <div class="classroom-copy reveal reveal-d1">
-      <span class="sec-eyebrow">AI 模拟课堂</span>
-      <h2 style="font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.3">把课件，变成一场能提问的课</h2>
-      <p style="color:var(--ink-soft);margin-top:14px;font-size:1.05rem">选择课件进入课堂，系统绑定这份课件的原文，按页讲解，你可以围绕当前页面随时提问、完成小测，语音与字幕辅助听讲。课堂中的问题、笔记与测验结果，都会回到你的学习记录里。</p>
-      <ul class="feature-list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><div><strong>按页讲解与随堂互动</strong><span>讲解词始终对应当前课件页，支持翻页、提问与 1—2 道随堂小测</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-voice"></use></svg><div><strong>语音播报与字幕同步</strong><span>讲解可用语音朗读，切页时字幕与讲解词同步；网络波动时仍可进入静音课堂，继续翻页、读讲稿、提问</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><div><strong>课堂问答不脱离课件</strong><span>问答限定在当前课件与当前页范围内，优先引用这一页；扩大范围时会在回答中说明依据</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><div><strong>课堂记录持续沉淀</strong><span>课堂提问、答错点与常见误区回流到笔记、问题池与教学洞察</span></div></li>
-      </ul>
-      <div class="cr-status" aria-label="AI 模拟课堂能力状态">
-        <div class="cr-status-item" data-state="live">
-          <span class="cr-status-dot" aria-hidden="true"></span>
-          <strong class="cr-status-label">已实现</strong>
-          <span class="cr-status-detail">逐页讲解 · 字幕 · 随堂提问 · 小测</span>
-        </div>
-        <div class="cr-status-item" data-state="wip">
-          <span class="cr-status-dot" aria-hidden="true"></span>
-          <strong class="cr-status-label">正在完善</strong>
-          <span class="cr-status-detail">语音播报与数字人状态</span>
-        </div>
-        <div class="cr-status-item" data-state="plan">
-          <span class="cr-status-dot" aria-hidden="true"></span>
-          <strong class="cr-status-label">后续适配</strong>
-          <span class="cr-status-detail">更多课件格式与讲义密度</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 开始使用 ===== -->
-<section class="section" id="start">
-  <div class="wrap start-grid">
-    <div class="start-copy reveal">
-      <span class="sec-eyebrow">开始使用</span>
-      <h2>用学校账号进入，学习痕迹归你自己</h2>
-      <p>使用学校账号进入后即可选择场景、上传资料、发起对话。对话、文件与正在编辑的产物都跟你走——换一台设备打开，接着上次的地方继续。</p>
-      <ul class="feature-list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><div><strong>学校账号接入</strong><span>不需要额外注册，用已有的校园身份直接进入</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><div><strong>内容按账号隔离</strong><span>你的对话、上传的文件与生成的产物，只属于你自己</span></div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-cycles"></use></svg><div><strong>跨设备接着用</strong><span>长任务可以离开，回到任意设备都能恢复进度</span></div></li>
-      </ul>
-      <div class="hero-ctas">
-        <div class="experience-menu" data-experience-menu>
-          <button class="btn btn-primary experience-trigger" type="button" aria-haspopup="menu" aria-expanded="false">立即体验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-          <div class="experience-options" role="menu" aria-label="选择体验入口">
-            <a class="experience-option" role="menuitem" href="http://222.20.95.156:41448/" target="_blank" rel="noopener"><strong>校园正式版</strong><span>仅限华科校园网访问</span></a>
-            <a class="experience-option" role="menuitem" href="https://judge.edunexus.vip/" target="_blank" rel="noopener"><strong>校外测试版</strong><span>用于校外网络测试使用</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 应用场景 ===== -->
-<section class="section" id="scenes">
+<section class="section homepage-outlook" id="roadmap" aria-labelledby="outlook-title">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">应用场景</span>
-      <h2>一个平台，四种角色各有各的用法</h2>
-      <p>学生、教师、助教与公共事务人员，各自看到适合自己的入口与产物。</p>
+    <p class="sec-eyebrow">试点与开放计划</p>
+    <div class="context-heading">
+      <h2 id="outlook-title">从一门专业课开始</h2>
+      <p>先用同一门课检验课件、课堂和练习能否衔接，再根据师生的实际使用反馈扩大试点。</p>
     </div>
-    <div class="scene-grid">
-      <div class="scene-card reveal">
-        <svg class="icon" aria-hidden="true"><use href="#i-grad"></use></svg>
-        <span class="for-tag">学生</span>
-        <h3>课程问答与个人学习空间</h3>
-        <p>课程问答、资料解读、AI 笔记、自测题、学习路线、编程解题与实验排错，校园事务也能一并办完；学习过程沉淀为可继续追问的个人资料空间。</p>
+    <ol class="outlook-steps">
+      <li><span>01 · 已有基础</span><h3>核对演示与操作流程</h3><p>整理课程问答、课堂插问、判题、课件生成等回执与实录。</p></li>
+      <li><span>02 · 计划</span><h3>邀请师生试用</h3><p>在一门计算机专业课走通备课、课堂和练习，记录卡点与使用反馈。</p></li>
+      <li><span>03 · 计划</span><h3>按阶段扩大开放</h3><p>完成域名与访问配置、权限检查和材料确认后，按试点结果逐步扩大使用。</p></li>
+    </ol>
+    <div class="outlook-access" id="start">
+      <div><h3>校园网试用</h3><p>工作台需连接华科校园网。对话、文件与产物按账号隔离。</p></div>
+      <div class="outlook-links">
+        <a class="btn btn-primary" href="http://222.20.95.156:41448/" target="_blank" rel="noopener">打开校园网工作台 <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="#demo">先看公开演示</a>
       </div>
-      <div class="scene-card reveal reveal-d1">
-        <svg class="icon" aria-hidden="true"><use href="#i-teacher"></use></svg>
-        <span class="for-tag">教师</span>
-        <h3>课件生成与教学洞察</h3>
-        <p>基于课程资料生成可编辑的课件、教案、讲稿与 Quiz；课件进入 AI 模拟课堂供学生自主预习复习，学生的困惑与误区会汇总成教学洞察。</p>
-        <p class="scene-sub"><svg class="icon" aria-hidden="true"><use href="#i-filecheck"></use></svg>AI 生成的内容不会自动发布，教师审阅确认后才进入课程空间</p>
-      </div>
-      <div class="scene-card reveal reveal-d2">
-        <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
-        <span class="for-tag">助教</span>
-        <h3>问题沉淀与答疑运营</h3>
-        <p>学生问题自动去标识化、聚类去重，形成 FAQ 候选、误区库与典型错误库；高频困惑与实验错误热点一目了然，重复答疑变成可复用的教学资产。</p>
-      </div>
-      <div class="scene-card reveal reveal-d3">
-        <svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg>
-        <span class="for-tag">公共事务人员</span>
-        <h3>政策与事务知识库维护</h3>
-        <p>培养方案、学生手册等政策文件统一接入并分域维护，事务咨询有依据、可核查；高频事务统计帮你看到学生最需要解释的部分。</p>
-        <p class="scene-sub"><svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg>配套管理后台：资料接入、权限配置与版本更新一处管理</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 证据链 · 使用流程 ===== -->
-<section class="section chain" id="workflow">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">使用流程</span>
-      <h2>从一句话，到一份可追溯的成果</h2>
-      <p>每一步都可回看：问题进来，Agent 检索资料、生成结果，过程留在记录里。</p>
-    </div>
-    <div class="chain-steps">
-      <div class="chain-step reveal" data-step="01">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></div>
-        <h3>选择场景</h3>
-        <p>进入公共事务、知识学习、PPT 制作或算法练习</p>
-      </div>
-      <div class="chain-step reveal reveal-d1" data-step="02">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg></div>
-        <h3>提出问题</h3>
-        <p>用一句话说明目标，或拖入 PDF、PPT 等资料</p>
-      </div>
-      <div class="chain-step reveal reveal-d2" data-step="03">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></div>
-        <h3>专业 Agent 处理</h3>
-        <p>识别意图与资料边界，必要时多 Agent 接力工作</p>
-      </div>
-      <div class="chain-step reveal reveal-d3" data-step="04">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></div>
-        <h3>检索资料与依据</h3>
-        <p>限定课程或事务范围，检索原文并校验适用条件</p>
-      </div>
-      <div class="chain-step reveal reveal-d2" data-step="05">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></div>
-        <h3>生成结果</h3>
-        <p>得到回答、代码、PPT 或学习产物，并完成质量检查</p>
-      </div>
-      <div class="chain-step reveal reveal-d3" data-step="06">
-        <div class="chain-node"><svg class="icon" aria-hidden="true"><use href="#i-cycles"></use></svg></div>
-        <h3>追问 · 修改 · 沉淀</h3>
-        <p>继续追问、局部修改或复盘，产物进入个人知识空间</p>
-      </div>
-    </div>
-    <div class="trust-note reveal">
-      <svg class="icon" aria-hidden="true"><use href="#i-filecheck"></use></svg>
-      <span><b>回答只基于你的资料。</b>课程与事务回答限定在你提供的课程资料和校园官方文件范围内；资料不足时如实说明边界，不把推测写成事实。</span>
-    </div>
-    <div class="chain-sig reveal">
-      <div><svg class="icon" aria-hidden="true"><use href="#i-filecheck"></use></svg>来源可查</div>
-      <div><svg class="icon" aria-hidden="true"><use href="#i-cycles"></use></svg>过程可追溯</div>
-      <div><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>结果可信赖</div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 技术特点 ===== -->
-<section class="section" id="tech">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">技术特点</span>
-      <h2>不是多聊几个 Agent，是把能力连成闭环</h2>
-      <p>你感受到的是可靠、连续、可核查——每个结论都有依据，每个产物都能回访。</p>
-    </div>
-    <div class="tech-grid">
-      <div class="tech-card reveal">
-        <svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg>
-        <h3>中心调度，专业分工</h3>
-        <p>中心任务 Agent 负责理解意图、追问缺失信息、拆解任务与调度专业 Agent，不越过边界替它们写专业内容。</p>
-      </div>
-      <div class="tech-card reveal reveal-d1">
-        <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>
-        <h3>资料分域，先定范围再检索</h3>
-        <p>课程资料、公共事务资料、个人资料与产物分域隔离。范围不明确时先请你澄清，不会默认全库乱搜，也不会跨域串用。</p>
-      </div>
-      <div class="tech-card reveal reveal-d2">
-        <svg class="icon" aria-hidden="true"><use href="#i-filecheck"></use></svg>
-        <h3>结论回到检索到的资料</h3>
-        <p>回答建立在本次锁定的课程资料与校园文件之上，并如实标注是否查到对应依据——查不到时明说「暂无可用依据」，不会编造来源。</p>
-      </div>
-      <div class="tech-card reveal">
-        <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
-        <h3>置信度与不确定性标注</h3>
-        <p>事务核对卡给出置信度与不确定性说明，依据不足时提示补充范围或转人工确认，而不是给一个无法核对的结论。</p>
-      </div>
-      <div class="tech-card reveal reveal-d1">
-        <svg class="icon" aria-hidden="true"><use href="#i-version"></use></svg>
-        <h3>质量自检与返修</h3>
-        <p>引用是否缺失、资料域是否越界、课件是否跑题、代码是否真的跑过，都会在交付前被检查，并给出可执行的返修动作。</p>
-      </div>
-      <div class="tech-card reveal reveal-d2">
-        <svg class="icon" aria-hidden="true"><use href="#i-cycles"></use></svg>
-        <h3>长任务可离开、可恢复</h3>
-        <p>长流程按节点保存进度，中途失败只重跑出错的节点；任务可以离开，回来接着上次的地方继续。</p>
-      </div>
-      <div class="tech-card reveal">
-        <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
-        <h3>代码必须真的跑过</h3>
-        <p>C / C++ / Python / Java 四种语言在沙箱执行，保存语言、输入输出、退出码、耗时与测试结果；没跑过的代码不会写成「已通过」。</p>
-      </div>
-      <div class="tech-card reveal reveal-d1">
-        <svg class="icon" aria-hidden="true"><use href="#i-slides"></use></svg>
-        <h3>产物可编辑、可追溯</h3>
-        <p>课件、笔记、计划、题集与课堂记录都是可下载、可预览、可修改的产物，带版本历史与来源映射，而不是一次性文本。</p>
-      </div>
-      <div class="tech-card reveal reveal-d2">
-        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-        <h3>权限守卫与人工确认</h3>
-        <p>发布、删除、导出等高风险动作需要你确认后才执行；个人资料默认不共享，记忆可查看、可关闭、可删除。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 开放计划 · 里程碑 ===== -->
-<section class="section roadmap" id="roadmap">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-eyebrow">开放计划</span>
-      <h2>正在从内测走向师生</h2>
-      <p>平台由华中科技大学计算机学院师生共建，当前处于内测阶段，按真实使用反馈逐步开放。</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-line" aria-hidden="true"></div>
-      <div class="tl-grid">
-        <div class="tl-node tl-now reveal">
-          <span class="tl-dot"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg></span>
-          <span class="tl-label">当前阶段<span class="tl-phase">进行中</span></span>
-          <h3>内测与服务器联调</h3>
-          <p>首轮版本已部署上线，面向校园网内测用户开放；正在推进问题优化与各模块服务器联调验收，建立测试反馈闭环。</p>
-        </div>
-        <div class="tl-node tl-next reveal reveal-d1">
-          <span class="tl-dot"><svg class="icon" aria-hidden="true"><use href="#i-teacher"></use></svg></span>
-          <span class="tl-label">下一步<span class="tl-phase">计划中</span></span>
-          <h3>面向老师小范围试用</h3>
-          <p>邀请教师体验课程问答、PPT 生成与 AI 模拟课堂，收集真实教学场景中的反馈并迭代。</p>
-        </div>
-        <div class="tl-node tl-later reveal reveal-d2">
-          <span class="tl-dot"><svg class="icon" aria-hidden="true"><use href="#i-grad"></use></svg></span>
-          <span class="tl-label">后续<span class="tl-phase">计划中</span></span>
-          <h3>根据反馈逐步开放给学生</h3>
-          <p>在稳定与可信基础上，逐步扩大学生开放范围，让 AI 成为每一位大学生的学习伙伴。</p>
-        </div>
-      </div>
-    </div>
-    <div class="rm-pending reveal">
-      <span class="rm-pending-label">后续待实现</span>
-      <ul class="rm-pending-list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg><b>公共事务大屏问询</b>：把事务问答部署到学院大屏，供来访与咨询时直接问询</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-voice"></use></svg><b>AI 模拟课堂语音播报与数字人</b>：让逐页讲解支持语音朗读与数字人形象</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><b>更多课件格式与讲义密度编辑</b>：扩展可解析的课件类型与讲义排版选项</li>
-      </ul>
-    </div>
-    <div class="rm-note reveal">
-      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
-      <span>平台当前处于内测阶段，界面与能力仍在迭代；回答内容由 AI 生成，请以课程资料与官方文件为准，核实关键事实。</span>
     </div>
   </div>
 </section>
 </main>
+
+<dialog class="feature-drawer" id="feature-drawer" aria-labelledby="feature-drawer-title">
+  <div class="feature-drawer-bar">
+    <h2 id="feature-drawer-title"></h2>
+    <a class="feature-drawer-control" data-drawer-external target="_blank" rel="noopener" hidden>在新标签页打开 ↗</a>
+    <form method="dialog"><button class="feature-drawer-control" type="submit" autofocus><span aria-hidden="true">×</span> 关闭</button></form>
+  </div>
+  <div data-drawer-content></div>
+</dialog>
 
 <!-- ===== 页脚 ===== -->
 <footer class="footer">
@@ -1276,13 +943,13 @@ section{scroll-margin-top:84px}
           <span class="brand-mark brand-logo"><img src="assets/images/edunexus-logo-mark-jade.png" alt=""></span>
           <span>MAIR·EduNexus 智联教枢</span>
         </div>
-        <p class="footer-desc">让问题、资料、课程与学习产物形成可追溯的闭环。面向高校学习、教学与校园事务的多智能体工作台。</p>
+        <p class="footer-desc">华中科技大学计算机科学与技术学院 MAIR 实验室开发的教学智能体平台。</p>
       </div>
       <div class="footer-cols">
         <div>
           <h4>页面导航</h4>
           <a href="#demo">产品体验</a>
-          <a href="#modes">产品功能</a>
+          <a href="#modes">功能总览</a>
           <a href="#classroom">AI 模拟课堂</a>
           <a href="#start">开始使用</a>
           <a href="#scenes">应用场景</a>
@@ -1292,13 +959,14 @@ section{scroll-margin-top:84px}
         </div>
         <div>
           <h4>项目信息</h4>
-          <a href="https://github.com/Bearcoder6/HUST-CSAgent" target="_blank" rel="noopener">GitHub 仓库</a>
+          <a href="https://mair-lab-hust.github.io/" target="_blank" rel="noopener">MAIR Lab @ HUST</a>
+          <a href="https://github.com/Bearcoder6/EduNexus-homepage" target="_blank" rel="noopener">主页仓库</a>
           <a href="#hero">回到顶部</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 MAIR@HUST Group · 华中科技大学计算机学院 · v4</span>
+      <span>© 2026 MAIR@HUST Group · 华中科技大学计算机科学与技术学院</span>
     </div>
   </div>
 </footer>
@@ -1306,24 +974,6 @@ section{scroll-margin-top:84px}
 <script>
 (function(){
   "use strict";
-  /* 角色入口：点击在原位展开说明，可再次点击收起；同时只展开一个 */
-  var roleEntries=document.querySelectorAll("#roleEntries .role-entry");
-  roleEntries.forEach(function(box){
-    var head=box.querySelector(".re-head");
-    head.addEventListener("click",function(){
-      var willOpen=!box.classList.contains("is-open");
-      roleEntries.forEach(function(o){
-        o.classList.remove("is-open");
-        var h=o.querySelector(".re-head");
-        if(h) h.setAttribute("aria-expanded","false");
-      });
-      if(willOpen){
-        box.classList.add("is-open");
-        head.setAttribute("aria-expanded","true");
-      }
-    });
-  });
-
   /* 体验入口：先选择网络环境，再打开对应版本；链接本身保持原生可复制与新窗口打开 */
   var experienceMenus=document.querySelectorAll("[data-experience-menu]");
   function closeExperienceMenus(){
@@ -1507,7 +1157,7 @@ section{scroll-margin-top:84px}
                 "<b>第 5—7 页</b>：下阶段安排与分工，明确到人",
                 "<b>第 8—10 页</b>：需要大家一起讨论的三个问题"],
           note:"生成后可替换模板配色，适配学院视觉规范。",
-          artifact:{title:"PPTX 已生成 · 10 页",meta:"可编辑 · 含讲稿备注 · 支持替换模板",preview:"assets/images/mode-ppt-maker.png"}
+          artifact:{title:"PPTX 已生成 · 10 页",meta:"可编辑 · 含讲稿备注 · 支持替换模板",preview:"assets/demo-library/media/PT-01/actual-ppt.png"}
         },
         {
           q:"我想汇报一下这个项目，给个页结构",
@@ -1517,7 +1167,7 @@ section{scroll-margin-top:84px}
                 "<b>第 8—11 页</b>：当前结果与数据，图示化呈现对比",
                 "<b>第 12—14 页</b>：遇到的问题、下一步计划与需要的支持"],
           note:"每页会附讲稿备注，方便你直接照着讲；结构图与表格用可编辑的 PPT 原生元素生成，不是整页图片。",
-          artifact:{title:"PPTX 已生成 · 14 页",meta:"可编辑 · 附讲稿备注 · 结构图为原生元素",preview:"assets/images/mode-ppt-maker.png"}
+          artifact:{title:"PPTX 已生成 · 14 页",meta:"可编辑 · 附讲稿备注 · 结构图为原生元素",preview:"assets/demo-library/media/PT-01/actual-ppt.png"}
         }
       ]
     },
@@ -1825,7 +1475,7 @@ section{scroll-margin-top:84px}
       document.addEventListener("keydown",function(e){if(e.key==="Escape") modal.classList.remove("is-open");});
     }
     modal.querySelector("#demoPreviewTitle").textContent=a.title||"PPT 成品预览";
-    modal.querySelector("img").src=a.preview||"assets/images/mode-ppt-maker.png";
+    modal.querySelector("img").src=a.preview||"assets/demo-library/media/PT-01/actual-ppt.png";
     modal.querySelector(".demo-preview-note").textContent=a.note||"当前展示为产品主页演示素材。";
     modal.classList.add("is-open");
   }
@@ -1992,5 +1642,6 @@ section{scroll-margin-top:84px}
   frame.classList.add('is-ready');
 })();
 </script>
-<script>window.__EDUNEXUS_VERSION__='homepage-showcase';</script>
+<script>window.__EDUNEXUS_VERSION__='homepage-20261128';</script>
+<script type="module" src="assets/feature-overview.js"></script>
 </body></html>

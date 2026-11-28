@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字人课堂 · 模拟课堂 | EduNexus 智联教枢</title>
+<meta name="description" content="模拟课堂数字人：六个可切换的功能演示 —— 接入、逐页讲解、公式口播、讲稿面板、提问打断、文字模式，附端到端技术方案。">
+<meta name="theme-color" content="#0B9E88">
+<link rel="icon" type="image/png" href="assets/img/edunexus-logo-mark-jade.png">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/dh.css">
+<link rel="stylesheet" href="assets/celadon.css"></head>
+<body>
+<header class="nav"><div class="wrap nav-inner">
+  <a class="brand" href="classroom-scroll.html"><img src="assets/img/edunexus-logo-mark-jade.png" alt="EduNexus"><span>EduNexus 智联教枢<span class="brand-sub">MAIR · 数字人课堂</span></span></a>
+  <nav class="nav-links">
+    <a href="#demo" class="is-active">演示</a>
+    <a href="#tech">技术方案</a>
+    <a href="algorithm-scroll.html">算法实验室 →</a>
+    <a class="nav-cta" href="#demo">看演示</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="kicker">DIGITAL HUMAN · AI CLASSROOM</span>
+  <h1>把真人教师，<em>放进每一页课件</em></h1>
+  <p class="lede">课堂会按上传的课件生成讲稿，公式先转成中文口播，再由数字人实时对口型；字幕跟着真实播放的音频走。这一页用六段录屏，把接入、逐页讲解、公式口播、讲稿面板、提问打断、文字模式逐个演示一遍。</p>
+  <div class="chips">
+
+
+    <span class="chip"><span class="dot"></span>六个功能 · <b>六段录屏</b></span>
+    <span class="chip"><span class="dot"></span>课件讲授 · 随时提问</span>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">SECTION 01 / DEMO</span><h2>六个功能，六段录屏</h2></div>
+    <p class="sec-sub">全部为真实课堂录制：课件是《模式识别》第十七讲，教师是数字人「小岚」，声音是课堂默认音色龙安鲁风。切换标签逐个看。</p>
+  </div>
+
+  <div class="tabs" role="tablist" data-tabs="demo-panels">
+    <button class="tab" role="tab" aria-selected="true"><span class="n">01</span>接入与首帧</button>
+    <button class="tab" role="tab" aria-selected="false"><span class="n">02</span>逐页讲解</button>
+    <button class="tab" role="tab" aria-selected="false"><span class="n">03</span>公式口播</button>
+    <button class="tab" role="tab" aria-selected="false"><span class="n">04</span>讲稿 / 笔记 / Demo</button>
+    <button class="tab" role="tab" aria-selected="false"><span class="n">05</span>提问打断</button>
+    <button class="tab" role="tab" aria-selected="false"><span class="n">06</span>文字模式</button>
+  </div>
+
+  <div class="panels" id="demo-panels">
+
+    <div class="panel is-active">
+      <figure class="media">
+        <video src="assets/media/clips/c1-intro.mp4" poster="assets/media/clips/c1-intro.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>接入与首帧</b>　从文字课堂点「数字人」，建立视频会话，画面出现后教师待命。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>点一下「数字人」，课堂上多一位老师</h3>
+        <p>课堂默认是文字模式，不占用 GPU。点顶部「数字人」后才发起 offer、完成候选地址重写与 ICE，右侧出现 720×1276 的教师画面；状态先显示“连接中”，首帧到达后变成“待命”，这时点「开始讲课」才会发声。</p>
+        <p>整个接入过程对老师是透明的：不需要选择形象、不需要配置音色，教师形象与默认音色都跟着课堂走。关闭数字人即释放会话，显存回收，下次进入重新建。</p>
+        <ul class="points">
+          <li><b>首帧 2.4 秒</b>：服务器实测从点击到画面出现。</li>
+          <li><b>候选重写</b>：跨网络访问 GPU 时，把不可达的候选地址改写成可达地址。</li>
+          <li><b>会话可控</b>：关闭、超时都会回收，不会留下僵尸会话。</li>
+        </ul>
+        <div class="meta"><span>720×1276</span><span>WebRTC</span><span>首帧 2.4s</span><span>会话回收</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <figure class="media">
+        <video src="assets/media/clips/c2-pages.mp4" poster="assets/media/clips/c2-pages.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>逐页讲解</b>　第 1 页讲到一半连续翻到第 4 页，讲解跟着切页，不重播上一页。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>翻到哪一页，就讲哪一页</h3>
+        <p>课堂按页建讲解单元：每一页有自己的讲稿与音频缓存。翻页时不会重建数字人会话，只切换当前讲解段落；上一页没讲完的内容不会补播，学生看到的是“跟着老师翻页”的节奏。</p>
+        <p>字幕的锚点也是页 + 音频进度：翻到新页时字幕清空并从新页第一句开始，不会把上一页的字幕带过来。讲解中暂停或退出，页码保持不变，回来接着讲。</p>
+        <ul class="points">
+          <li><b>页级缓存</b>：同一页再次进入直接复用音频，不重复合成。</li>
+          <li><b>不重建会话</b>：翻页只切换内容，视频连接保持。</li>
+          <li><b>页码不丢</b>：退出数字人回到文字课堂，仍停在当前页。</li>
+        </ul>
+        <div class="meta"><span>59 页</span><span>页级缓存</span><span>字幕锚点 = 页</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <figure class="media">
+        <video src="assets/media/clips/c3-formula.mp4" poster="assets/media/clips/c3-formula.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>公式口播</b>　第 4 页的 QP 形式：Q、p、A、c 与约束被读成中文，而不是念字母。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>公式先转中文，再合成语音</h3>
+        <p>讲稿进入 TTS 前有一层口播规范化：上下标、分式、根号、求和、转置、内积、希腊字母与中英混排术语，都会展开成可朗读的中文。这一层与音色无关，换音色不影响读法。</p>
+        <p>演示里 <code>Q</code>、<code>p</code>、<code>A</code>、<code>c</code> 会被读成“二次项矩阵 Q”“一次项 p”“约束矩阵 A”“约束向量 c”，学生听到的与黑板上看到的是同一件事。规范化结果参与缓存键，规则升级后不会回放旧音频。</p>
+        <ul class="points">
+          <li><code>min ½‖w‖²</code> → “min，二分之一，w 的范数平方”</li>
+          <li><code>max Σαᵢ − ½ΣΣαᵢαⱼyᵢyⱼxᵢᵀxⱼ</code> → 双重求和 + 转置内积的完整读法</li>
+          <li>公式表达先转换为适合听讲的中文口播。</li>
+        </ul>
+        <div class="meta"><span>公式规范化</span><span>中文口播</span><span>课堂音色</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <figure class="media">
+        <video src="assets/media/clips/c4-panels.mp4" poster="assets/media/clips/c4-panels.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>右栏三件套</b>　依次切换讲稿、笔记与 Demo，数字人继续讲，课堂不中断。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>讲稿、笔记、Demo 都在手边</h3>
+        <p>右栏保留三件与讲课直接相关的工具：<b>讲稿</b>是当前页正在讲的内容，可以对着看；<b>笔记</b>用来记录这一页的重点；<b>Demo</b>放这一页的交互演示。三者都在同一个课堂会话里，切换不会打断数字人。</p>
+        <p>讲稿与字幕同源：字幕是讲稿按音频进度切出来的片段，所以学生看到字幕、老师看到讲稿，指向的是同一句话。需要精讲时，老师可以直接对着讲稿补充，再让数字人继续。</p>
+        <ul class="points">
+          <li>讲稿 = 当前页文本，与 TTS 输入一致。</li>
+          <li>切换面板不暂停音频，不重建会话。</li>
+          <li>笔记与 Demo 跟页绑定，翻页即切换。</li>
+        </ul>
+        <div class="meta"><span>讲稿</span><span>笔记</span><span>Demo</span><span>同会话</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <figure class="media">
+        <video src="assets/media/clips/c5-question.mp4" poster="assets/media/clips/c5-question.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>提问打断</b>　输入“这一步为什么要取对偶？”，课堂停下当前播报，进入回答状态。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>学生一问，课堂就停下来回答</h3>
+        <p>讲解过程中可以直接在输入框提问。课堂会停止当前播报、保存页码与句子位置，用同一个音色回答；回答结束后回到这一页继续讲，不从头重播。</p>
+        <p>打断是可恢复的：页面不会跳、字幕不会错位、数字人会话也不会断。回答走的是同一条语音链路，所以学生听到的还是同一位老师的声音。</p>
+        <ul class="points">
+          <li>停当前句，保留页码与位置。</li>
+          <li>回答与讲解共用音色与会话。</li>
+          <li>不补播被打断的内容，避免“倒带”。</li>
+        </ul>
+        <div class="meta"><span>打断</span><span>保留位置</span><span>同一音色</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <figure class="media">
+        <video src="assets/media/clips/c6-textmode.mp4" poster="assets/media/clips/c6-textmode.png" controls preload="metadata" playsinline></video>
+        <figcaption><b>文字模式</b>　不建立视频连接，课堂仍按讲稿播报，右侧保留课堂 Agent 与提问。</figcaption>
+      </figure>
+      <div class="explain">
+        <h3>没有 GPU，也还是一间课堂</h3>
+        <p>数字人需要一路 GPU 会话。并不是每间教室、每台设备都适合常开，所以课堂默认进入文字模式：同一份讲稿、同一个课堂会话，只是没有视频画面。学生仍能听讲解、看字幕、向课堂 Agent 提问。</p>
+        <p>文字模式也是降级路径：视频不可用时不会报错，而是回到可用的课堂。需要真人画面时随时点「数字人」切回去，页码与讲稿都不变。</p>
+        <ul class="points">
+          <li>不占用 GPU 会话，适合大班与移动端。</li>
+          <li>与数字人模式共用讲稿、页码与字幕。</li>
+          <li>切换不重新生成讲稿，也不从头播放。</li>
+        </ul>
+        <div class="meta"><span>same session</span><span>no GPU</span><span>fallback</span></div>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="tech" style="background:linear-gradient(180deg,#F7FAF9,#FFFFFF 10%,#F7FAF9 70%)"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="sec-num">SECTION 02 / ARCHITECTURE</span><h2>技术方案：一条链路，三个关键点</h2></div>
+    <p class="sec-sub">视频、语音、字幕分别走三条通道，但在一次课堂会话里汇合。细节已经放在上面的六段演示里，这里展示整体架构与关键交互。</p>
+  </div>
+
+  <figure class="figure">
+    <img src="assets/diagrams/pipeline.svg" alt="数字人课堂端到端链路">
+    <figcaption><b>图 1　端到端链路</b>　浏览器 ⇄ 课堂 API ⇄ 语音网关 ⇄ LiveTalking（GPU）。视频走 WebRTC，语音以 PCM 转发，字幕由真实播放进度驱动。</figcaption>
+  </figure>
+
+  <div class="highlights">
+    <div class="hl"><div class="idx">HIGHLIGHT 01</div><h3>视频：会话可控</h3><p>建会话、候选重写、首帧就绪、关闭回收，四个动作都有明确状态；单会话默认渲染 720×1276，关闭后立即释放显存。</p><span class="tag">WebRTC · ICE · 回收</span></div>
+    <div class="hl"><div class="idx">HIGHLIGHT 02</div><h3>语音：音频即口型</h3><p>课堂把合成好的音频推给数字人，口型由这段音频驱动；网关侧做 PCM 转发与背压控制，避免“声音在走、画面不动”。</p><span class="tag">PCM 16k · 背压</span></div>
+    <div class="hl"><div class="idx">HIGHLIGHT 03</div><h3>字幕：以播放为准</h3><p>不用字数估算，改用 RTP 时间戳换算播放位置，再由服务端回传真实音频包进度校正；暂停时字幕同步停住。</p><span class="tag">RTP · 进度回传</span></div>
+  </div>
+
+  <figure class="figure">
+    <img src="assets/diagrams/caption-sync.svg" alt="字数估算与真实音频进度的对比">
+    <figcaption><b>图 2　字幕为什么不能按字数估算</b>　同一句公式，读成中文与展开成口播的时长差近一倍；按字数分时，误差逐句累积。真实进度来自音频包，而不是文本长度。</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <img src="assets/diagrams/session-lifecycle.svg" alt="数字人会话生命周期">
+    <figcaption><b>图 3　会话生命周期</b>　待命 → 建会话 → 连接中 → 就绪 → 播报 → 回收。提问打断保留位置，回收后再次进入会重新建会话。</figcaption>
+  </figure>
+
+  <h3 style="margin:34px 0 6px;font-family:var(--font-display);font-size:20px">功能、实现与观测</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>功能</th><th>触发</th><th>实现要点</th><th>观测指标</th></tr></thead>
+    <tbody>
+      <tr><td>接入数字人</td><td>点「数字人」</td><td>offer/answer + 候选重写 + 会话登记</td><td>首帧 2.4s；会话回收</td></tr>
+      <tr><td>逐页讲解</td><td>开始讲课 / 翻页</td><td>页级讲稿 + 页级音频缓存</td><td>翻页不重建会话</td></tr>
+      <tr><td>公式口播</td><td>生成讲稿</td><td>公式规范化 + 音频复用</td><td>公式读法正确率</td></tr>
+      <tr><td>讲稿 / 笔记 / Demo</td><td>右栏切换</td><td>同一会话内切换视图</td><td>不中断音频</td></tr>
+      <tr><td>提问打断</td><td>输入问题</td><td>停当前句 + 保存位置 + 同音色回答</td><td>回答后回到原句</td></tr>
+      <tr><td>文字模式</td><td>不连视频</td><td>共用讲稿与字幕</td><td>不占 GPU</td></tr>
+    </tbody>
+  </table></div>
+
+
+
+
+</div></section>
+<section><div class="wrap">
+  <div class="cross">
+    <a href="algorithm-scroll.html"><span class="k">NEXT · ALGORITHM</span><h3>算法实验室里的数字人助教 →</h3><p>同一套能力层，内容单位换成“步骤”：将交互推演、代码高亮、语音讲解与代码追问组织在同一学习场景。</p></a>
+    <a href="#tech"><span class="k">TECH · FIGURES</span><h3>回到技术方案 ↑</h3><p>端到端链路、字幕对齐、会话生命周期三张图。</p></a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>MAIR · EduNexus 智联教枢 · 数字人板块（模拟课堂）</span>
+  <span>功能演示 · 技术方案</span>
+</div></footer>
+<script src="assets/dh.js"></script>
+</body></html>
