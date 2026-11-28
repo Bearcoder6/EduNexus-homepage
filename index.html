@@ -677,7 +677,15 @@ section{scroll-margin-top:84px}
 :focus-visible{outline:3px solid rgba(11,158,136,.55);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.site-bg-video{display:none}body::before{background:linear-gradient(180deg,#f7faf9 0%,#f3f8f6 100%)}}
 </style>
-<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
+<style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style><style>
+  .presentation-access{background:#f3f8f3bd}
+  .presentation-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+  .presentation-links>a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border:1px solid #bdd6cc;border-radius:14px;background:#fbfdfb;color:#224a43;transition:background .18s ease,border-color .18s ease}
+  .presentation-links>a:is(:hover,:focus-visible){background:#e3f2e9;border-color:#6da797}
+  .presentation-links strong{font-size:1.25rem}.presentation-links span{font-weight:630;white-space:nowrap}
+  @media(max-width:620px){.presentation-links{grid-template-columns:1fr}}
+</style>
+</head>
 <body style="">
 
 <!-- 环境视频仅作为低透明度氛围层，不参与交互，也不影响工作台内容。 -->
@@ -745,6 +753,7 @@ section{scroll-margin-top:84px}
       <a href="#scenes">适用场景</a>
       <a href="#tech">技术架构</a>
       <a href="#modes">功能总览</a>
+      <a href="#presentation">学院汇报</a>
       <a href="#roadmap">试点与开放</a>
       <div class="experience-menu" data-experience-menu>
         <button class="nav-cta experience-trigger" type="button" aria-haspopup="menu" aria-expanded="false">立即体验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
@@ -899,6 +908,16 @@ section{scroll-margin-top:84px}
         <iframe class="demo-production-frame" loading="lazy" src="demo-workspace-preview.html?mode=public" title="EduNexus 四模式工作台交互演示"></iframe>
       </div>
     </details>
+  </div>
+</section>
+
+<section class="section presentation-access" id="presentation" aria-labelledby="presentation-title">
+  <div class="wrap">
+    <div class="context-heading"><h2 id="presentation-title">学院汇报演示</h2><p>浏览完整汇报，查看五项功能、技术路线和案例。</p></div>
+    <div class="presentation-links">
+      <a href="reports/college.html"><strong>学院风格版</strong><span>打开演示 <span aria-hidden="true">↗</span></span></a>
+      <a href="reports/jade.html"><strong>浅青风格版</strong><span>打开演示 <span aria-hidden="true">↗</span></span></a>
+    </div>
   </div>
 </section>
 
