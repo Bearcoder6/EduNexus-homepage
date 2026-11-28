@@ -389,7 +389,12 @@ if (stage && drawer && typeof drawer.showModal === 'function') {
       demo.open = true;
     }
   });
-  mount().catch(error => {
+  mount().then(() => {
+    // The feature stage adds height above these anchors after the first browser scroll.
+    if (['#demo', '#roadmap', '#start'].includes(location.hash)) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    }
+  }).catch(error => {
     document.querySelector('[data-feature-fallback]').hidden = false;
     console.error('功能演示暂时无法载入', error);
   });
