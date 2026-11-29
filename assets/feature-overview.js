@@ -136,15 +136,19 @@ async function mount () {
   }
 
   const visual = stage.querySelector('[data-feature-visual]');
+  const pinned = stage.querySelector('[data-feature-pinned]');
   const film = visual.querySelector('video');
   const frame = visual.querySelector('.feature-film');
   const poster = visual.querySelector('[data-film-poster]');
   const receipt = visual.querySelector('[data-feature-receipt]');
-  const title = visual.querySelector('[data-current-feature]');
-  const intro = visual.querySelector('[data-feature-intro]');
-  const position = visual.querySelector('[data-feature-position]');
+  const heading = pinned.querySelector('[data-feature-heading]');
+  const title = heading.querySelector('[data-current-feature]');
+  const intro = heading.querySelector('[data-feature-intro]');
+  const position = pinned.querySelector('[data-feature-position]');
+  const progress = pinned.querySelector('[data-feature-progress]');
+  const copyStack = pinned.querySelector('[data-feature-copy]');
+  const actions = pinned.querySelector('[data-feature-actions]');
   const toggle = visual.querySelector('[data-film-toggle]');
-  const narrow = matchMedia('(max-width: 820px)');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let current = -1;
   let activeExample;
@@ -154,39 +158,25 @@ async function mount () {
 
   const chapters = stage.querySelector('[data-feature-chapters]');
   const jumps = [...document.querySelectorAll('.feature-jumps a')];
-  const total = String(coreFeatures.length).padStart(2, '0');
-  const scenes = groups.flatMap(group => {
-    const chapter = element('article', 'feature-chapter');
+  const total = String(groups.length).padStart(2, '0');
+  const sections = groups.map(group => {
+    const chapter = element('div', 'feature-chapter');
+    const segment = element('span', 'feature-progress-segment');
     chapter.id = group.anchor;
-    const heading = element('h3', 'feature-chapter-title', group.label);
-    heading.id = group.anchor + '-heading';
-    chapter.setAttribute('aria-labelledby', heading.id);
-    const indexLine = element('div', 'feature-chapter-index');
-    const number = element('span', 'feature-chapter-number', group.number);
-    number.append(element('span', 'feature-chapter-total', ' / ' + total));
-    const rule = element('span', 'feature-chapter-rule');
-    rule.setAttribute('aria-hidden', 'true');
-    indexLine.append(number, rule);
-    const header = element('header', 'feature-chapter-header');
-    header.append(indexLine, heading);
-    chapter.append(header);
+    progress.append(segment);
     chapters.append(chapter);
+    return { chapter, segment, group };
+  });
+  const scenes = sections.flatMap(({ chapter, group }) => {
     return group.examples.map((example, index) => {
       const scene = element('div', 'feature-scene');
-      const copy = element('div', 'feature-chapter-copy');
-      copy.append(element('span', 'feature-case-label', '演示案例'),
-        element('h4', 'feature-case-title', example.title), element('p', '', example.caption));
-      if (group.detail) copy.append(chapterLink(group.detail));
-      if (index === 0) copy.append(featureCaseButton(group, button => openCases(group, example.media.id, button)));
-      scene.append(copy);
       chapter.append(scene);
-      return { scene, chapter, group, example, marker: index === 0 ? chapter : scene };
+      return { scene, group, example, number: index + 1 };
     });
   });
 
-  function activationLine () {
-    const stickyTop = parseFloat(getComputedStyle(visual).top);
-    return stickyTop + visual.offsetHeight * (narrow.matches ? 1 : .5);
+  function stickyTop () {
+    return parseFloat(getComputedStyle(pinned).top);
   }
 
   function syncPlayback () {
@@ -204,8 +194,8 @@ async function mount () {
 
   function show (index) {
     if (current === index) return;
-    const { chapter, group, example } = scenes[index];
-    const previousChapter = scenes[current]?.chapter;
+    const { group, example, number } = scenes[index];
+    const previousGroup = scenes[current]?.group;
     current = index;
     activeExample = example;
     const { media } = example;
@@ -226,30 +216,57 @@ async function mount () {
       stillFrame.animate([{ opacity: .72, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }],
         { duration: 210, easing: 'ease-out' });
     }
-    if (chapter !== previousChapter) {
-      previousChapter?.classList.remove('is-current-chapter');
-      chapter.classList.add('is-current-chapter');
+    if (group !== previousGroup) {
       title.textContent = group.label;
       intro.textContent = group.intro;
       position.textContent = group.number + ' / ' + total;
+      if (previousGroup && !reduce.matches) {
+        heading.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      }
+      const groupActions = [];
+      if (group.detail) groupActions.push(chapterLink(group.detail));
+      if (group.cases.length) groupActions.push(featureCaseButton(group, button => openCases(group, activeExample.media.id, button)));
+      actions.replaceChildren(...groupActions);
       for (const jump of jumps) {
         if (jump.hash === '#' + group.anchor) jump.setAttribute('aria-current', 'location');
         else jump.removeAttribute('aria-current');
       }
     }
-    scenes.forEach(({ scene }, i) => scene.classList.toggle('is-current', index === i));
+    const copy = element('div', 'feature-chapter-copy');
+    const label = group.examples.length > 1 ? '案例 ' + number + ' / ' + group.examples.length : '演示案例';
+    copy.append(element('span', 'feature-case-label', label), element('h4', 'feature-case-title', example.title),
+      element('p', '', example.caption));
+    const outgoing = copyStack.lastElementChild;
+    // Discard older transitions when the visitor scrolls through several scenes quickly.
+    for (const item of [...copyStack.children]) if (item !== outgoing) item.remove();
+    copyStack.append(copy);
+    if (outgoing && !reduce.matches) {
+      outgoing.setAttribute('aria-hidden', 'true');
+      outgoing.classList.add('is-leaving');
+      outgoing.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }],
+        { duration: 145, easing: 'ease-in', fill: 'forwards' }).onfinish = () => outgoing.remove();
+      copy.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 235, delay: 70, easing: 'ease-out', fill: 'backwards' });
+    } else {
+      outgoing?.remove();
+    }
     syncPlayback();
   }
 
   function syncScroll () {
     scrollUpdate = 0;
     if (drawer.open) return;
-    const line = activationLine() + 2;
+    const line = stickyTop() + 2;
     let index = 0;
     for (let i = 1; i < scenes.length; i++) {
-      if (scenes[i].marker.getBoundingClientRect().top <= line) index = i;
+      if (scenes[i].scene.getBoundingClientRect().top <= line) index = i;
     }
     show(index);
+    for (const { chapter, segment } of sections) {
+      const bounds = chapter.getBoundingClientRect();
+      const fraction = Math.max(0, Math.min(1, (line - bounds.top) / bounds.height));
+      segment.style.setProperty('--feature-progress-fill', fraction);
+    }
   }
 
   function queueScrollUpdate () {
@@ -257,10 +274,9 @@ async function mount () {
   }
 
   function moveToScene (index) {
-    show(index);
-    const sceneOffset = scenes[index].marker.getBoundingClientRect().top - activationLine() + 4;
-    const frameOffset = stage.getBoundingClientRect().top - parseFloat(getComputedStyle(visual).top);
-    window.scrollTo({ top: window.scrollY + Math.max(sceneOffset, frameOffset), behavior: 'instant' });
+    const sceneOffset = scenes[index].scene.getBoundingClientRect().top - stickyTop();
+    window.scrollTo({ top: window.scrollY + sceneOffset, behavior: 'instant' });
+    syncScroll();
   }
 
   function openCases (group, id, opener) {
@@ -291,7 +307,7 @@ async function mount () {
     const anchor = scenes.findIndex(scene => scene.group === group);
     moveToScene(anchor);
     openCases(group, id ?? group.cases.find(({ entry }) => entry.mode === mode).entry.id,
-      scenes[anchor].scene.querySelector('.feature-gallery-trigger'));
+      actions.querySelector('.feature-gallery-trigger'));
   }
 
   film.addEventListener('playing', () => {
@@ -308,16 +324,32 @@ async function mount () {
   });
   document.addEventListener('visibilitychange', syncPlayback);
   drawer.addEventListener('open-demo', syncPlayback);
-  drawer.addEventListener('close', syncPlayback);
+  drawer.addEventListener('close', () => {
+    syncPlayback();
+    queueScrollUpdate();
+  });
   addEventListener('scroll', queueScrollUpdate, { passive: true });
   addEventListener('resize', queueScrollUpdate);
   addEventListener('hashchange', () => followFeatureAnchor());
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const hash = link.getAttribute('href');
+    if (!jumps.includes(link) && !(hash.startsWith('#demo-case-') && hash === location.hash)) return;
+    event.preventDefault();
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    followFeatureAnchor();
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.intersectionRatio >= .24;
     syncPlayback();
   }, { threshold: .24 }).observe(frame);
 
   stage.hidden = false;
+  new ResizeObserver(() => {
+    stage.style.setProperty('--feature-tail', pinned.offsetHeight + 'px');
+    queueScrollUpdate();
+  }).observe(pinned);
   syncScroll();
   followFeatureAnchor(true);
 }
@@ -327,6 +359,14 @@ const drawerContent = drawer?.querySelector('[data-drawer-content]');
 const drawerExternal = drawer?.querySelector('[data-drawer-external]');
 let drawerOpener;
 let drawerScroll;
+
+function expandTechnicalCase () {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.architecture-example')) target.open = true;
+}
+
+expandTechnicalCase();
+addEventListener('hashchange', expandTechnicalCase);
 
 function openDrawer (title, content, opener, { url, cases = false } = {}) {
   if (drawer.open) return;
@@ -391,7 +431,7 @@ if (stage && drawer && typeof drawer.showModal === 'function') {
   });
   mount().then(() => {
     // The feature stage adds height above these anchors after the first browser scroll.
-    if (['#demo', '#roadmap', '#start'].includes(location.hash)) {
+    if (['#demo', '#presentation', '#roadmap', '#start'].includes(location.hash)) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }
   }).catch(error => {

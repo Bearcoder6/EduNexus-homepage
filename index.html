@@ -835,26 +835,73 @@ section{scroll-margin-top:84px}
     <p class="sec-eyebrow">技术架构与创新</p>
     <div class="context-heading">
       <h2 id="architecture-title">从一次提问到可核对的结果</h2>
-      <p>同一个工作台保留课程、当前页和任务状态。身份与资料权限由平台核验，执行过程和交付结果可以回看。</p>
+      <p>从课件、问题或代码开始，沿着两条执行路径，看教师和学生最后能得到什么，以及怎样核对结果。</p>
     </div>
-    <div class="architecture-grid" id="workflow">
-      <ol class="architecture-flow" aria-label="平台三层架构">
-        <li><span>01 · Host</span><div><strong>确定上下文与权限</strong><p>识别用户、课程和可访问资料，检查结果是否可以交付。</p></div></li>
-        <li><span>02 · Harness</span><div><strong>组织一次完整执行</strong><p>管理补问、工具、任务进度和中断恢复。</p></div></li>
-        <li><span>03 · Domain</span><div><strong>按场景交付</strong><p>课程解释保留引用，算法练习返回评测，课件制作交付可编辑文件。</p></div></li>
-      </ol>
-      <div class="architecture-notes">
-        <article><h3>证据随回答交付</h3><p>知识学习保留课程资料引用。公共事务还要核对文件版本与适用身份。</p></article>
-        <article><h3>讲解与操作共享状态</h3><p>课堂用当前页定位讲稿。算法实验室用当前步骤对齐图示、代码和讲解。</p></article>
-        <article><h3>离线评测改进执行策略</h3><p>以会话历史读取为例，用执行记录发现重复工作，再用留出样本、输出对照和权限检查验证改动。</p></article>
+    <div class="architecture-map" id="workflow" aria-label="EduNexus 总体技术路线">
+      <div class="architecture-input">
+        <span>统一工作台</span>
+        <strong>课件与课堂提问、课程问题、代码提交、备课要求、校务查询</strong>
       </div>
+      <div class="architecture-routes">
+        <section class="architecture-route" aria-labelledby="classroom-route">
+          <header><h3 id="classroom-route">实时课堂服务</h3><p>管理课件页、播放位置、语音和课堂问答。</p></header>
+          <a class="architecture-output" href="#tech-classroom"><strong>AI 模拟课堂</strong><span>课件页与播放游标</span><b>交付同页答疑与续讲</b></a>
+        </section>
+        <section class="architecture-route" aria-labelledby="agent-route">
+          <header><h3 id="agent-route">四个 Agent 的共享编排</h3><p>Host 确定权限与任务边界，Agent Harness 调用工具、管理补问与交付。</p></header>
+          <div class="architecture-agent-paths">
+            <a class="architecture-output" href="#tech-knowledge"><strong>知识学习 Agent</strong><span>课程混合检索与原页回读</span><b>交付解释与讲义引用</b></a>
+            <a class="architecture-output" href="#tech-algorithm"><strong>算法导师 Agent</strong><span>反例分析与独立 OJ</span><b>交付代码提示与正式判定</b></a>
+            <a class="architecture-output" href="#tech-ppt"><strong>PPT Agent</strong><span>教师审稿与版本校验</span><b>交付可编辑 PPTX</b></a>
+            <a class="architecture-output" href="#tech-affairs"><strong>公共事务 Agent</strong><span>SoMark 整理与 WeKnora 检索</span><b>交付适用条款与原文位置</b></a>
+          </div>
+        </section>
+      </div>
+      <div class="architecture-foundation"><strong>共用基础</strong><span>模型与工具</span><span>资料权限与文件存储</span><span>执行回执与运行环境</span></div>
     </div>
-    <details class="feature-design-detail">
-      <summary>数字人语音播放链路</summary>
-      <figure>
-        <img src="assets/images/digital-human-voice-flow.png" alt="课件页或算法步骤提供讲授上下文。语音网关生成音频，数字人渲染后通过 WebRTC 返回浏览器，播放状态再回传。" width="1920" height="819" loading="lazy" decoding="async">
-      </figure>
-    </details>
+    <div class="architecture-walkthroughs">
+      <h3>从真实操作看技术实现</h3>
+      <details class="architecture-example" id="tech-classroom">
+        <summary><strong>AI 模拟课堂</strong><span>插问之后，怎样回到同一页继续讲？</span></summary>
+        <div class="architecture-example-body">
+          <p>CSMA 课件的插问实录里，学生围绕眼前的课件提问。系统保存当前页和播放位置，问答使用该页的内容，答完按原位置续讲。数字人以同一段音频对齐声音与口型，通过 WebRTC 向浏览器传输画面，并根据播放反馈更新讲授状态。</p>
+          <details class="feature-design-detail">
+            <summary>查看数字人语音链路图</summary>
+            <figure><img src="assets/images/digital-human-voice-flow.png" alt="语音网关根据课件讲稿生成音频。音频驱动画面，WebRTC 把媒体送到浏览器，播放状态再回传。" width="1920" height="819" loading="lazy" decoding="async"></figure>
+          </details>
+          <a href="#demo-case-CL-01">看课堂插问实录 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="architecture-example" id="tech-knowledge">
+        <summary><strong>知识学习 Agent</strong><span>Java 问答怎样把讲义依据带回回答？</span></summary>
+        <div class="architecture-example-body">
+          <p>项目内置的课程 RAG（检索增强生成）先按所选课程和账号权限限定可读资料，再结合关键词与向量相似度找候选，按需重排和回读原页。Java 实测中，读整数的说明附有课程引用，读整行的内容单列为通用补充。</p>
+          <a href="#demo-case-KN-01">看 Java 问答与讲义引用 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="architecture-example" id="tech-algorithm">
+        <summary><strong>算法导师 Agent</strong><span>导师解释错因，独立 OJ 验证修复</span></summary>
+        <div class="architecture-example-body">
+          <p>《最高分》案例中，导师用全负数反例解释错误是怎样引入的。学生修改后，独立 OJ 重新运行测试用例，结果从通过 1/3 提升到 3/3。实验室也可以在提交前逐步观察，让数组、当前状态与代码高亮保持同步。</p>
+          <a href="#demo-case-ZOJ-12">看《最高分》单步演示 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="architecture-example" id="tech-ppt">
+        <summary><strong>PPT Agent</strong><span>怎样按教师确认的版本生成课件？</span></summary>
+        <div class="architecture-example-body">
+          <p>教师先审提纲，再审正文和讲稿。生成器读取当前已确认版本，导出后核对页数、标题与必要文本。二分查找案例的四页成品，可以打开预览并下载原始 PPTX。</p>
+          <a href="reports/jade.html#s35">预览完整生成课件 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+      <details class="architecture-example" id="tech-affairs">
+        <summary><strong>公共事务 Agent</strong><span>培养方案怎样按身份查到原表？</span></summary>
+        <div class="architecture-example-body">
+          <p>离线用 SoMark 解析 PDF，保留页码、表格和版面位置，整理后按配置导入 WeKnora 知识库或本地资料包。在线先确定届别、专业和班型，缺少关键条件就补问，再核对检索结果的适用范围和原文位置。</p>
+          <a href="#demo-case-ZAF-01">看补问专业后如何续答 <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    </div>
+    <a class="architecture-report-link" href="reports/jade.html#s79">查看技术汇报中的架构总图 <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -874,24 +921,35 @@ section{scroll-margin-top:84px}
     </nav>
     <p data-feature-fallback hidden>功能演示暂未开放。</p>
     <div class="feature-stage" data-feature-stage hidden>
-      <div class="feature-visual" data-feature-visual>
-        <header class="feature-current">
-          <h3 class="feature-name" data-current-feature></h3>
-          <div class="feature-controls">
-            <span data-feature-position class="feature-position"></span>
+      <div class="feature-pinned" data-feature-pinned>
+        <div class="feature-visual" data-feature-visual>
+          <header class="feature-current">
+            <span>操作演示</span>
             <button class="feature-toggle" type="button" data-film-toggle>暂停录屏</button>
+          </header>
+          <figure class="feature-window">
+            <div class="feature-film">
+              <img data-film-poster alt="" decoding="async">
+              <video muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="feature-receipt" hidden data-feature-receipt></div>
+            </div>
+          </figure>
+        </div>
+        <aside class="feature-rail" aria-label="当前功能与案例">
+          <div class="feature-rail-top">
+            <span>功能总览</span>
+            <span data-feature-position class="feature-position"></span>
           </div>
-          <p class="feature-intro" data-feature-intro></p>
-        </header>
-        <figure class="feature-window">
-          <div class="feature-film">
-            <img data-film-poster alt="" decoding="async">
-            <video muted playsinline loop preload="none" aria-hidden="true"></video>
-            <div class="feature-receipt" hidden data-feature-receipt></div>
+          <div class="feature-progress" data-feature-progress aria-hidden="true"></div>
+          <div class="feature-rail-heading" data-feature-heading>
+            <h3 class="feature-name" data-current-feature></h3>
+            <p class="feature-intro" data-feature-intro></p>
           </div>
-        </figure>
+          <div class="feature-copy-stack" data-feature-copy aria-live="polite"></div>
+          <div class="feature-rail-actions" data-feature-actions></div>
+        </aside>
       </div>
-      <div class="feature-chapters" data-feature-chapters></div>
+      <div class="feature-chapters" data-feature-chapters aria-hidden="true"></div>
     </div>
   </div>
 </section>
