@@ -165,11 +165,29 @@ body:has(.feature-stage) { overflow-x: clip; }
   box-shadow: 0 15px 43px #214f3e12;
 }
 .feature-rail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #456a5e; font-size: .83rem; font-weight: 680; }
-.feature-progress { display: flex; gap: 4px; margin-block: 11px 18px; }
-.feature-progress-segment { flex: 1; height: 4px; border-radius: 4px; background: #d5e6dc; overflow: hidden; }
-.feature-progress-segment::before {
+.feature-progress { display: flex; gap: 4px; margin-bottom: 5px; }
+.feature-progress-segment {
+  position: relative; display: grid; align-items: center; min-width: 0; min-height: 28px; flex: 1;
+  border-radius: 5px;
+}
+.feature-progress-track { height: 4px; border-radius: 4px; background: #d5e6dc; overflow: hidden; }
+.feature-progress-segment[aria-current="location"] .feature-progress-track { background: #a4c9b9; }
+.feature-progress-track::before {
   content: ''; display: block; width: 100%; height: 100%; border-radius: inherit; background: #388069;
   transform: scaleX(var(--feature-progress-fill, 0)); transform-origin: left;
+}
+.feature-progress-tooltip {
+  position: absolute; z-index: 2; bottom: 100%; left: 50%; translate: -50% 0;
+  padding: 4px 8px; border-radius: 6px; background: #1e473b; color: #fff;
+  font-size: .75rem; font-weight: 600; white-space: nowrap; visibility: hidden; pointer-events: none;
+}
+.feature-progress-segment:first-child .feature-progress-tooltip { left: 0; translate: none; }
+.feature-progress-segment:last-child .feature-progress-tooltip { right: 0; left: auto; translate: none; }
+.feature-progress-segment:focus-visible .feature-progress-tooltip { visibility: visible; }
+.feature-progress-segment:focus-visible .feature-progress-track { background: #91bba9; }
+@media (hover: hover) {
+  .feature-progress-segment:hover .feature-progress-tooltip { visibility: visible; }
+  .feature-progress-segment:hover .feature-progress-track { background: #91bba9; }
 }
 .feature-name {
   color: #10382e;
@@ -472,7 +490,8 @@ body:has(.feature-stage) { overflow-x: clip; }
   .feature-current { min-height: 36px; padding-block-end: 4px; }
   .feature-film { max-height: clamp(104px, 29svh, 240px); }
   .feature-rail { padding: 12px 14px; }
-  .feature-progress { margin-block: 7px 9px; }
+  .feature-progress { margin-bottom: 0; }
+  .feature-progress-segment { min-height: 24px; }
   .feature-name { font-size: 1.28rem; }
   .feature-intro { min-height: 0; margin-top: 4px; font-size: .83rem; }
   .feature-copy-stack { min-height: 0; padding-top: 8px; margin-top: 9px; }
@@ -517,7 +536,6 @@ body:has(.feature-stage) { overflow-x: clip; }
   .feature-pinned { gap: 6px; }
   .feature-film { max-height: 20svh; }
   .feature-rail { padding: 8px 11px; }
-  .feature-progress { margin-block: 5px 7px; }
   .feature-name { font-size: 1.13rem; }
   .feature-intro, .feature-chapter-copy p { font-size: .79rem; line-height: 1.48; }
   .feature-copy-stack { margin-top: 6px; padding-top: 6px; }

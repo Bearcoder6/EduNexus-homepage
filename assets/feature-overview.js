@@ -157,16 +157,23 @@ async function mount () {
   let scrollUpdate = 0;
 
   const chapters = stage.querySelector('[data-feature-chapters]');
-  const jumps = [...document.querySelectorAll('.feature-jumps a')];
   const total = String(groups.length).padStart(2, '0');
   const sections = groups.map(group => {
     const chapter = element('div', 'feature-chapter');
-    const segment = element('span', 'feature-progress-segment');
+    const segment = element('a', 'feature-progress-segment');
+    const track = element('span', 'feature-progress-track');
+    const tooltip = element('span', 'feature-progress-tooltip', group.label);
     chapter.id = group.anchor;
+    segment.href = '#' + group.anchor;
+    segment.setAttribute('aria-label', group.label);
+    track.setAttribute('aria-hidden', 'true');
+    tooltip.setAttribute('aria-hidden', 'true');
+    segment.append(track, tooltip);
     progress.append(segment);
     chapters.append(chapter);
     return { chapter, segment, group };
   });
+  const jumps = [...document.querySelectorAll('.feature-jumps a'), ...sections.map(({ segment }) => segment)];
   const scenes = sections.flatMap(({ chapter, group }) => {
     return group.examples.map((example, index) => {
       const scene = element('div', 'feature-scene');
